@@ -20,37 +20,6 @@
 - 같은 문제를 **두 번 틀리면** "정답 보기"와 "풀이 보기" 버튼이 나타나요.
 - 분수 답은 **기약분수**로 써요. 1보다 크면 가분수와 대분수 모두 정답으로 인정해요.
 
-## 실행 방법
-
-### 1. 내 컴퓨터에서 실행하기 (Windows)
-
-`start.bat`을 더블클릭하면 돼요.
-
-- 브라우저에서 `http://localhost:8080/`이 자동으로 열려요.
-- 서버를 끄려면 검은 창에서 `Ctrl + C`를 누르거나 창을 닫아요.
-
-PowerShell에서 직접 실행해도 돼요.
-
-```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\server.ps1
-```
-
-포트를 바꾸고 싶으면 `-Port`를 붙여요.
-
-```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\server.ps1 -Port 9000
-```
-
-> `server.ps1`은 Windows PowerShell에 기본으로 들어 있는 기능만 사용해요. 따로 설치할 것이 없어요.
-
-### 2. 인터넷에 올리기 (무료)
-
-정적 사이트라서 아래 서비스에 파일을 그대로 올리면 돼요.
-
-- **Netlify Drop**: https://app.netlify.com/drop 에 폴더를 끌어다 놓기
-- **GitHub Pages**: 공개 저장소에 파일을 올린 뒤 `Settings → Pages`에서 `main` 브랜치 / `(root)` 선택
-
-`server.ps1`, `start.bat`, `.claude/` 폴더는 내 컴퓨터에서만 쓰는 파일이라 올리지 않아도 돼요.
 
 ## 파일 구조
 
@@ -67,8 +36,6 @@ mathStudy/
 ├─ gen.js                  사칙연산 문제 만들기 (calc-*)
 ├─ frac.js                 분수 도우미: 최대공약수·최소공배수, 분수 표기, 막대 그림 (divisor-*, fraction-*)
 ├─ divmul.js               약수·배수 도우미: 약수·배수 구하기 등 (divisor-*, frac.js 함께 사용)
-├─ server.ps1              로컬 확인용 간단한 웹 서버
-└─ start.bat               서버 실행 + 브라우저 열기
 ```
 
 ## 수정할 때 참고
