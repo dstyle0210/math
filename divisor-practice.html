@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>약수와 배수 문제풀이</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 24px 16px 60px;
+    font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+    background: #f4f7fb; color: #222;
+  }
+  .wrap { max-width: 780px; margin: 0 auto; }
+  header { text-align: center; margin-bottom: 16px; }
+  h1 { margin: 0 0 6px; font-size: 30px; color: #6741d9; }
+  .sub { color: #666; font-size: 15px; line-height: 1.6; }
+  .bar-top {
+    position: sticky; top: 0; z-index: 5;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+    background: #fff; border-radius: 12px; padding: 12px 16px; margin-bottom: 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.08);
+  }
+  .score { font-size: 20px; font-weight: bold; }
+  .score b { color: #1f9d55; }
+  button, .btn {
+    font-family: inherit; font-size: 17px; cursor: pointer; text-decoration: none; display: inline-block;
+    border: none; border-radius: 10px; padding: 10px 18px; font-weight: bold;
+  }
+  .new-btn { background: #6741d9; color: #fff; }
+  .study-btn { background: #38c172; color: #fff; margin-right: 6px; }
+  ol { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+  li.q {
+    background: #fff; border-radius: 12px; padding: 14px 16px;
+    border: 3px solid transparent; box-shadow: 0 1px 4px rgba(0,0,0,.06);
+  }
+  li.q.correct { border-color: #38c172; background: #f0fbf4; }
+  li.q.wrong { border-color: #e3342f; background: #fdf1f1; }
+  .tag {
+    display: inline-block; font-size: 13px; font-weight: bold; color: #6741d9;
+    background: #f3f0ff; border-radius: 999px; padding: 2px 10px; margin-bottom: 6px;
+  }
+  .qtext { font-size: 21px; line-height: 1.6; margin-bottom: 8px; }
+  .qtext .n { font-size: 24px; font-weight: bold; color: #6741d9; }
+  .num { font-weight: bold; color: #6741d9; margin-right: 4px; }
+  .line { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .line input {
+    font-size: 21px; padding: 6px 10px; border: 2px solid #ccd; border-radius: 8px; font-family: inherit;
+  }
+  .line input.list { width: 300px; max-width: 100%; }
+  .line input.one { width: 110px; text-align: center; }
+  .line input:focus { outline: none; border-color: #6741d9; }
+  .unit { font-size: 19px; }
+  .check-btn { background: #ffb020; color: #222; }
+  .result { font-size: 17px; font-weight: bold; }
+  .result.ok { color: #1f9d55; }
+  .result.no { color: #e3342f; }
+  .small-btn { background: #eee; font-size: 14px; padding: 6px 10px; }
+  .answer { font-size: 18px; color: #333; }
+  .solution {
+    margin-top: 10px; padding: 10px 14px; background: #f7f9fc; border-radius: 10px;
+    font-size: 17px; line-height: 2;
+  }
+  .solution ol { list-style: decimal; display: block; padding-left: 24px; }
+  .done {
+    display: none; text-align: center; margin-top: 20px; padding: 20px;
+    background: #fff8e1; border-radius: 12px; font-size: 22px; font-weight: bold;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="topnav"><a href="index.html">🏠 처음</a><a href="calc-study.html">📘 사칙연산 배우기</a><a href="calc-practice.html">✏️ 사칙연산 문제풀이</a><a href="divisor-study.html">🔢 약수·배수 배우기</a><a href="divisor-practice.html" class="on">🧩 약수·배수 문제풀이</a><a href="fraction-study.html">🍕 분수 배우기</a><a href="fraction-practice.html">📝 분수 문제풀이</a></nav>
+
+  <header>
+    <h1>🧩 약수와 배수 문제풀이</h1>
+    <div class="sub">여러 개를 쓰는 문제는 <b>쉼표(,)나 띄어쓰기</b>로 나누어 써요. 예: 1, 2, 3, 6</div>
+  </header>
+
+  <div class="bar-top">
+    <div class="score">맞힌 문제: <b id="score">0</b> / <span id="total">0</span></div>
+    <div>
+      <a class="btn study-btn" href="divisor-study.html">🔢 배우기</a>
+      <button class="new-btn" onclick="location.reload()">🔄 새 문제</button>
+    </div>
+  </div>
+
+  <ol id="list"></ol>
+  <div class="done" id="done">🎉 모두 맞혔어요! 약수·배수 박사님이에요!</div>
+</div>
+
+<script src="frac.js"></script>
+<script src="divmul.js"></script>
+<script>
+const rand = (a, b) => Math.floor(Math.random() * (b - a + 1)) + a;
+const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+const N = x => `<span class="n">${x}</span>`;
+
+// 최대공약수가 g 인 두 수 (서로 다른 수, max 이하)
+function pairWithGcd(gList, max) {
+  for (;;) {
+    const g = pick(gList), x = rand(1, 7), y = rand(1, 7);
+    if (x === y || gcd(x, y) !== 1 || g * x > max || g * y > max) continue;
+    return [g * x, g * y, g];
+  }
+}
+// 최소공배수가 limit 이하인 두 수
+function pairWithLcm(lo, hi, limit) {
+  for (;;) {
+    const a = rand(lo, hi), b = rand(lo, hi);
+    if (a === b || lcm(a, b) > limit || a % b === 0 || b % a === 0) continue;
+    return [a, b, lcm(a, b)];
+  }
+}
+
+// ===== 문제 종류 =====
+function divList() {
+  const n = pick([12, 16, 18, 20, 24, 28, 30, 32, 36, 40, 42, 45, 48, 50, 54, 56, 60]);
+  const pairs = factorPairs(n);
+  return {
+    tag: '약수 구하기', q: `${N(n)}의 약수를 모두 쓰세요.`, kind: 'list', ans: divisors(n), what: '약수',
+    steps: [`곱하면 ${n}인 짝을 찾아요: ${pairs.map(([a, b]) => `${a} × ${b}`).join(', &nbsp;')}`,
+            `짝에 나온 수를 작은 수부터 모두 모아요: ${chips(divisors(n))}`],
+  };
+}
+
+function mulList() {
+  const n = rand(3, 15), m = multiples(n, 5);
+  return {
+    tag: '배수 구하기', q: `${N(n)}의 배수를 작은 수부터 5개 쓰세요.`, kind: 'list', ans: m, what: '배수',
+    steps: [`${n}의 1배, 2배, 3배, …: ${m.map((v, i) => `${n} × ${i + 1} = ${v}`).join(', &nbsp;')}`],
+  };
+}
+
+function commonDivList() {
+  const [a, b, g] = pairWithGcd([4, 6, 8, 9, 10, 12], 60), cd = divisors(g);
+  return {
+    tag: '공약수 구하기', q: `${N(a)}, ${N(b)}의 공약수를 모두 쓰세요.`, kind: 'list', ans: cd, what: '공약수',
+    steps: [`${a}의 약수: ${chips(divisors(a), cd)}`, `${b}의 약수: ${chips(divisors(b), cd)}`,
+            `두 수에 모두 있는 약수(색칠한 수)가 공약수예요: <b>${cd.join(', ')}</b>`,
+            `확인: 공약수는 최대공약수 ${g}의 약수와 같아요.`],
+  };
+}
+
+function gcdNum() {
+  const [a, b, g] = pairWithGcd([2, 3, 4, 5, 6, 7, 8, 9, 10, 12], 84);
+  return {
+    tag: '최대공약수', q: `${N(a)}, ${N(b)}의 최대공약수를 구하세요.`, kind: 'num', ans: g,
+    steps: [`나눗셈 사다리로 구해요: ${ladderHTML(a, b, 'gcd')}`],
+  };
+}
+
+function commonMulList() {
+  const [a, b, l] = pairWithLcm(2, 9, 30), cm = [l, 2 * l, 3 * l];
+  const upto = k => multiples(k, Math.floor(3 * l / k));
+  return {
+    tag: '공배수 구하기', q: `${N(a)}, ${N(b)}의 공배수를 작은 수부터 3개 쓰세요.`, kind: 'list', ans: cm, what: '공배수',
+    steps: [`${a}의 배수: ${chips(upto(a), cm)}`, `${b}의 배수: ${chips(upto(b), cm)}`,
+            `두 수에 모두 있는 배수(색칠한 수)가 공배수예요: <b>${cm.join(', ')}</b>`,
+            `확인: 공배수는 최소공배수 ${l}의 배수예요.`],
+  };
+}
+
+function lcmNum() {
+  const [a, b, l] = pairWithLcm(2, 15, 90);
+  return {
+    tag: '최소공배수', q: `${N(a)}, ${N(b)}의 최소공배수를 구하세요.`, kind: 'num', ans: l,
+    steps: [`나눗셈 사다리로 구해요: ${ladderHTML(a, b, 'lcm')}`],
+  };
+}
+
+function storyCandy() {
+  const [a, b, g] = pairWithGcd([2, 3, 4, 5, 6, 7, 8], 60);
+  return {
+    tag: '문장제 (최대공약수)', kind: 'num', ans: g, unit: '명',
+    q: `🍬 사탕 ${N(a)}개와 🍫 초콜릿 ${N(b)}개를 <b>최대한 많은 친구</b>에게 남김없이 똑같이 나누어 주려고 해요. 몇 명에게 나누어 줄 수 있나요?`,
+    steps: [`사람 수로 ${a}, ${b} 모두를 나누어떨어지게 해야 해요 → <b>공약수</b>`,
+            `그중 가장 많은 사람 수 → <b>최대공약수</b> ${ladderHTML(a, b, 'gcd')}`,
+            `한 명이 받는 양: 사탕 ${a} ÷ ${g} = ${a / g}개, 초콜릿 ${b} ÷ ${g} = ${b / g}개`],
+  };
+}
+
+function storySquare() {
+  const [a, b, g] = pairWithGcd([2, 3, 4, 5, 6, 8, 10, 12], 72);
+  return {
+    tag: '문장제 (최대공약수)', kind: 'num', ans: g, unit: 'cm',
+    q: `📄 가로 ${N(a)}cm, 세로 ${N(b)}cm인 직사각형 종이를 남는 부분 없이 <b>가장 큰 정사각형</b> 여러 개로 자르려고 해요. 정사각형의 한 변은 몇 cm인가요?`,
+    steps: [`정사각형의 한 변으로 가로 ${a}cm, 세로 ${b}cm 모두를 나누어떨어지게 해야 해요 → <b>공약수</b>`,
+            `가장 큰 정사각형 → <b>최대공약수</b> ${ladderHTML(a, b, 'gcd')}`,
+            `확인: 가로로 ${a / g}개, 세로로 ${b / g}개 → 모두 ${(a / g) * (b / g)}개의 정사각형이 생겨요.`],
+  };
+}
+
+function storyBus() {
+  const [a, b, l] = pairWithLcm(3, 20, 60);
+  return {
+    tag: '문장제 (최소공배수)', kind: 'num', ans: l, unit: '분 후',
+    q: `🚌 A 버스는 ${N(a)}분마다, B 버스는 ${N(b)}분마다 출발해요. 두 버스가 오전 9시에 함께 출발했다면, <b>다음에 함께 출발</b>하는 것은 몇 분 후인가요?`,
+    steps: [`A 버스: ${multiples(a, Math.floor(l / a)).join(', ')} … 분 후`,
+            `B 버스: ${multiples(b, Math.floor(l / b)).join(', ')} … 분 후`,
+            `처음으로 같아지는 때 → <b>최소공배수</b> ${ladderHTML(a, b, 'lcm')}`,
+            `그러니까 ${l}분 후, 오전 ${9 + Math.floor(l / 60)}시 ${l % 60 ? (l % 60) + '분' : ''}에 다시 함께 출발해요.`],
+  };
+}
+
+// 쉬운 것 → 어려운 것, 20문제
+const plan = [[divList, 3], [mulList, 2], [commonDivList, 2], [gcdNum, 4], [commonMulList, 2], [lcmNum, 4], [storyCandy, 1], [storySquare, 1], [storyBus, 1]];
+const problems = [];
+plan.forEach(([fn, cnt]) => {
+  const seen = new Set();
+  for (let i = 0; i < cnt; i++) {
+    let p, t = 0;
+    do { p = fn(); } while (seen.has(p.q) && ++t < 30);
+    seen.add(p.q); problems.push(p);
+  }
+});
+
+// ===== 채점 =====
+function judge(p, raw) {
+  const s = raw.trim();
+  if (s === '') return { st: 'empty', msg: '답을 써 주세요!' };
+  if (p.kind === 'num') {
+    if (!/^\d+$/.test(s)) return { st: 'empty', msg: '자연수 하나만 써 주세요!' };
+    return Number(s) === p.ans ? { st: 'ok', msg: '⭕ 정답!' } : { st: 'wrong', msg: '❌ 다시 풀어 보세요' };
+  }
+  const nums = [...new Set((s.match(/\d+/g) || []).map(Number))];
+  if (!nums.length) return { st: 'empty', msg: '수를 써 주세요!' };
+  const extra = nums.filter(x => !p.ans.includes(x));
+  const missing = p.ans.filter(x => !nums.includes(x));
+  if (!extra.length && !missing.length) return { st: 'ok', msg: '⭕ 정답!' };
+  const parts = [];
+  if (extra.length) parts.push(`${extra.join(', ')} 은(는) 답이 아니에요`);
+  if (missing.length) parts.push(`빠진 수가 ${missing.length}개 있어요`);
+  return { st: 'wrong', msg: `❌ ${parts.join(' / ')}` };
+}
+
+// ===== 화면 =====
+const list = document.getElementById('list');
+document.getElementById('total').textContent = problems.length;
+
+problems.forEach((p, i) => {
+  const li = document.createElement('li');
+  li.className = 'q';
+  const input = p.kind === 'list'
+    ? `<input class="list" type="text" inputmode="numeric" placeholder="예: 1, 2, 3" aria-label="${i + 1}번 답">`
+    : `<input class="one" type="number" min="1" inputmode="numeric" aria-label="${i + 1}번 답">${p.unit ? `<span class="unit">${p.unit}</span>` : ''}`;
+  li.innerHTML = `
+    <span class="tag">${p.tag}</span>
+    <div class="qtext"><span class="num">${i + 1}.</span>${p.q}</div>
+    <div class="line">${input}<button class="check-btn">확인</button><span class="result"></span></div>`;
+  const inp = li.querySelector('input'), result = li.querySelector('.result');
+
+  function check() {
+    const r = judge(p, inp.value);
+    result.className = 'result ' + (r.st === 'ok' ? 'ok' : 'no');
+    result.textContent = r.msg;
+    if (r.st === 'empty') return;
+    p.correct = r.st === 'ok';
+    li.classList.toggle('correct', p.correct);
+    li.classList.toggle('wrong', !p.correct);
+    if (p.correct) {
+      const next = list.querySelector('li.q:not(.correct) input');
+      if (next) next.focus();
+    } else {
+      p.tries = (p.tries || 0) + 1;
+      if (p.tries >= 2) {
+        const show = document.createElement('button');
+        show.className = 'small-btn'; show.textContent = '정답 · 풀이 보기';
+        show.onclick = () => {
+          const a = Array.isArray(p.ans) ? p.ans.join(', ') : p.ans + (p.unit ? ' ' + p.unit : '');
+          show.outerHTML = `<span class="answer">정답: <b>${a}</b></span>`;
+          if (!li.querySelector('.solution')) {
+            li.insertAdjacentHTML('beforeend',
+              `<div class="solution"><b>🪜 풀이</b><ol>${p.steps.map(s => `<li>${s}</li>`).join('')}</ol></div>`);
+          }
+        };
+        result.append(' ', show);
+      }
+    }
+    updateScore();
+  }
+  li.querySelector('.check-btn').onclick = check;
+  inp.addEventListener('keydown', e => { if (e.key === 'Enter') check(); });
+  list.appendChild(li);
+});
+
+function updateScore() {
+  const n = problems.filter(p => p.correct).length;
+  document.getElementById('score').textContent = n;
+  document.getElementById('done').style.display = n === problems.length ? 'block' : 'none';
+}
+</script>
+</body>
+</html>

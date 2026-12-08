@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>사칙연산 문제집</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 24px 16px 60px;
+    font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+    background: #f4f7fb; color: #222;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; }
+  header { text-align: center; margin-bottom: 20px; }
+  h1 { margin: 0 0 6px; font-size: 30px; color: #2b5cab; }
+  .sub { color: #666; font-size: 15px; }
+  .bar-top {
+    position: sticky; top: 0; z-index: 5;
+    display: flex; justify-content: space-between; align-items: center;
+    background: #fff; border-radius: 12px; padding: 12px 16px; margin-bottom: 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.08);
+  }
+  .score { font-size: 20px; font-weight: bold; }
+  .score b { color: #1f9d55; }
+  button {
+    font-family: inherit; font-size: 17px; cursor: pointer;
+    border: none; border-radius: 10px; padding: 10px 18px;
+  }
+  .new-btn { background: #2b5cab; color: #fff; }
+  .new-btn:hover { background: #224a8a; }
+  .study-btn {
+    display: inline-block; text-decoration: none; font-size: 17px; font-weight: bold;
+    background: #38c172; color: #fff; border-radius: 10px; padding: 10px 18px; margin-right: 6px;
+  }
+  .study-btn:hover { background: #2f9e5e; }
+  .sol-link { font-size: 15px; color: #2b5cab; margin-left: 6px; }
+  ol { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+  li {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+    background: #fff; border-radius: 12px; padding: 14px 16px;
+    border: 3px solid transparent; box-shadow: 0 1px 4px rgba(0,0,0,.06);
+  }
+  li.correct { border-color: #38c172; background: #f0fbf4; }
+  li.wrong { border-color: #e3342f; background: #fdf1f1; }
+  .num { font-weight: bold; color: #2b5cab; min-width: 36px; font-size: 18px; }
+  .expr { font-size: 26px; letter-spacing: 1px; white-space: nowrap; }
+  .expr .p { color: #d97706; font-weight: bold; }
+  input {
+    width: 110px; font-size: 24px; padding: 6px 10px; text-align: center;
+    border: 2px solid #ccd; border-radius: 8px; font-family: inherit;
+  }
+  input:focus { outline: none; border-color: #2b5cab; }
+  .check-btn { background: #ffb020; color: #222; font-weight: bold; }
+  .check-btn:hover { background: #f59e0b; }
+  .result { font-size: 18px; font-weight: bold; }
+  .result.ok { color: #1f9d55; }
+  .result.no { color: #e3342f; }
+  .show-btn { background: #eee; font-size: 14px; padding: 6px 10px; }
+  .answer { color: #555; font-size: 16px; }
+  .done {
+    display: none; text-align: center; margin-top: 20px; padding: 20px;
+    background: #fff8e1; border-radius: 12px; font-size: 22px; font-weight: bold;
+  }
+  @media (max-width: 520px) { .expr { font-size: 22px; } input { width: 90px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="topnav"><a href="index.html">🏠 처음</a><a href="calc-study.html">📘 사칙연산 배우기</a><a href="calc-practice.html" class="on">✏️ 사칙연산 문제풀이</a><a href="divisor-study.html">🔢 약수·배수 배우기</a><a href="divisor-practice.html">🧩 약수·배수 문제풀이</a><a href="fraction-study.html">🍕 분수 배우기</a><a href="fraction-practice.html">📝 분수 문제풀이</a></nav>
+  <header>
+    <h1>✏️ 사칙연산 문제집</h1>
+    <div class="sub">곱셈(×)과 나눗셈(÷)을 먼저, 괄호 ( ) 가 있으면 괄호 안을 가장 먼저 계산해요!</div>
+  </header>
+
+  <div class="bar-top">
+    <div class="score">맞힌 문제: <b id="score">0</b> / <span id="total">0</span></div>
+    <div>
+      <a class="study-btn" href="calc-study.html">📘 배우기</a>
+      <button class="new-btn" onclick="location.reload()">🔄 새 문제</button>
+    </div>
+  </div>
+
+  <ol id="list"></ol>
+  <div class="done" id="done">🎉 모두 맞혔어요! 정말 잘했어요!</div>
+</div>
+
+<script src="gen.js"></script>
+<script>
+// ===== 설정 =====
+const SINGLE_COUNT = 6;   // 한 가지 연산 문제 수
+const MIXED_COUNT  = 14;  // 혼합 계산 문제 수 (절반 정도는 괄호 포함)
+// ===== 화면 =====
+const problems = [];
+for (let i = 0; i < SINGLE_COUNT; i++) problems.push(singleProblem());
+for (let i = 0; i < MIXED_COUNT; i++) problems.push(mixedProblem(i % 2 === 0));
+shuffle(problems);
+
+const list = document.getElementById('list');
+document.getElementById('total').textContent = problems.length;
+
+function exprHTML(text) {
+  return text.replace(/[()]/g, m => `<span class="p">${m}</span>`);
+}
+
+problems.forEach((p, i) => {
+  const li = document.createElement('li');
+  li.innerHTML = `
+    <span class="num">${i + 1}.</span>
+    <span class="expr">${exprHTML(p.text)} =</span>
+    <input type="number" inputmode="numeric" aria-label="${i + 1}번 답">
+    <button class="check-btn">확인</button>
+    <span class="result"></span>`;
+  const input = li.querySelector('input');
+  const btn = li.querySelector('.check-btn');
+  const result = li.querySelector('.result');
+
+  function check() {
+    const val = input.value.trim();
+    if (val === '') { result.className = 'result no'; result.textContent = '답을 써 주세요!'; input.focus(); return; }
+    p.correct = Number(val) === p.answer;
+    li.classList.toggle('correct', p.correct);
+    li.classList.toggle('wrong', !p.correct);
+    if (p.correct) {
+      result.className = 'result ok';
+      result.textContent = '⭕ 정답!';
+      // 다음 안 푼 문제로 이동
+      const next = [...list.querySelectorAll('li:not(.correct) input')][0];
+      if (next) next.focus();
+    } else {
+      p.tries = (p.tries || 0) + 1;
+      result.className = 'result no';
+      result.innerHTML = '❌ 다시 풀어 보세요';
+      if (p.tries >= 2) {
+        const show = document.createElement('button');
+        show.className = 'show-btn'; show.textContent = '정답 보기';
+        show.onclick = () => {
+          show.outerHTML = `<span class="answer">정답: ${p.answer}</span>` +
+            `<a class="sol-link" target="_blank" href="calc-study.html?expr=${encodeURIComponent(p.text)}#steps">🪜 풀이 보기</a>`;
+        };
+        result.append(' ', show);
+      }
+      input.select();
+    }
+    updateScore();
+  }
+  btn.onclick = check;
+  input.addEventListener('keydown', e => { if (e.key === 'Enter') check(); });
+  list.appendChild(li);
+});
+
+function updateScore() {
+  const n = problems.filter(p => p.correct).length;
+  document.getElementById('score').textContent = n;
+  document.getElementById('done').style.display = n === problems.length ? 'block' : 'none';
+}
+</script>
+</body>
+</html>

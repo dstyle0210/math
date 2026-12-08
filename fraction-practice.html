@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>분수 문제풀이</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 24px 16px 60px;
+    font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+    background: #f4f7fb; color: #222;
+  }
+  .wrap { max-width: 780px; margin: 0 auto; }
+  header { text-align: center; margin-bottom: 16px; }
+  h1 { margin: 0 0 6px; font-size: 30px; color: #c2410c; }
+  .sub { color: #666; font-size: 15px; line-height: 1.6; }
+  .bar-top {
+    position: sticky; top: 0; z-index: 5;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+    background: #fff; border-radius: 12px; padding: 12px 16px; margin-bottom: 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.08);
+  }
+  .score { font-size: 20px; font-weight: bold; }
+  .score b { color: #1f9d55; }
+  button, .btn {
+    font-family: inherit; font-size: 17px; cursor: pointer; text-decoration: none; display: inline-block;
+    border: none; border-radius: 10px; padding: 10px 18px; font-weight: bold;
+  }
+  .new-btn { background: #c2410c; color: #fff; }
+  .study-btn { background: #38c172; color: #fff; margin-right: 6px; }
+  ol { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+  li.q {
+    background: #fff; border-radius: 12px; padding: 14px 16px;
+    border: 3px solid transparent; box-shadow: 0 1px 4px rgba(0,0,0,.06);
+  }
+  li.q.correct { border-color: #38c172; background: #f0fbf4; }
+  li.q.wrong { border-color: #e3342f; background: #fdf1f1; }
+  li.q.almost { border-color: #ffb020; background: #fffaf0; }
+  .tag {
+    display: inline-block; font-size: 13px; font-weight: bold; color: #c2410c;
+    background: #fff1e6; border-radius: 999px; padding: 2px 10px; margin-bottom: 6px;
+  }
+  .line { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  .num { font-weight: bold; color: #c2410c; min-width: 32px; font-size: 18px; }
+  .expr { font-size: 26px; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+  .ans { display: inline-flex; align-items: center; gap: 6px; }
+  .ans input {
+    width: 64px; font-size: 22px; padding: 3px 4px; text-align: center;
+    border: 2px solid #ccd; border-radius: 8px; font-family: inherit;
+  }
+  .ans input:focus { outline: none; border-color: #c2410c; }
+  .ans input[readonly] { background: #eee; color: #555; }
+  .ans .stack { display: inline-flex; flex-direction: column; align-items: center; gap: 3px; }
+  .ans .stack hr { width: 100%; border: none; border-top: 3px solid #333; margin: 0; }
+  .ans .whole { width: 56px; height: 46px; }
+  .check-btn { background: #ffb020; color: #222; }
+  .result { font-size: 17px; font-weight: bold; }
+  .result.ok { color: #1f9d55; }
+  .result.no { color: #e3342f; }
+  .result.mid { color: #b7791f; }
+  .small-btn { background: #eee; font-size: 14px; padding: 6px 10px; }
+  .answer { color: #333; font-size: 18px; display: inline-flex; align-items: center; gap: 4px; }
+  .solution {
+    margin-top: 10px; padding: 10px 14px; background: #f7f9fc; border-radius: 10px;
+    font-size: 18px; line-height: 2.2;
+  }
+  .solution ol { list-style: decimal; display: block; padding-left: 24px; }
+  .done {
+    display: none; text-align: center; margin-top: 20px; padding: 20px;
+    background: #fff8e1; border-radius: 12px; font-size: 22px; font-weight: bold;
+  }
+  .hint { font-size: 13px; color: #888; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="topnav"><a href="index.html">🏠 처음</a><a href="calc-study.html">📘 사칙연산 배우기</a><a href="calc-practice.html">✏️ 사칙연산 문제풀이</a><a href="divisor-study.html">🔢 약수·배수 배우기</a><a href="divisor-practice.html">🧩 약수·배수 문제풀이</a><a href="fraction-study.html">🍕 분수 배우기</a><a href="fraction-practice.html" class="on">📝 분수 문제풀이</a></nav>
+
+  <header>
+    <h1>📝 분수 문제풀이</h1>
+    <div class="sub">답은 <b>기약분수</b>로 써요. 1보다 크면 가분수도, 대분수도 괜찮아요.<br>
+      답이 자연수면 왼쪽 칸에만, 진분수면 오른쪽 분수 칸에만 써요.</div>
+  </header>
+
+  <div class="bar-top">
+    <div class="score">맞힌 문제: <b id="score">0</b> / <span id="total">0</span></div>
+    <div>
+      <a class="btn study-btn" href="fraction-study.html">🍕 배우기</a>
+      <button class="new-btn" onclick="location.reload()">🔄 새 문제</button>
+    </div>
+  </div>
+
+  <ol id="list"></ol>
+  <div class="done" id="done">🎉 모두 맞혔어요! 분수 박사님이에요!</div>
+</div>
+
+<script src="frac.js"></script>
+<script>
+const rand = (a, b) => Math.floor(Math.random() * (b - a + 1)) + a;
+
+// 계산 결과 n/d 를 정리하는 풀이 단계 (약분 → 대분수)
+function finishSteps(n, d, steps) {
+  const g = gcd(n, d);
+  if (g > 1) {
+    steps.push(`약분해요 (분모와 분자를 ${g}로 나눠요): ${F(n, d)} = ${F(n / g, d / g)}`);
+    n /= g; d /= g;
+  }
+  if (d === 1) steps.push(`= 자연수 <b>${n}</b>`);
+  else if (n > d) steps.push(`가분수를 대분수로: ${n} ÷ ${d} = ${Math.floor(n / d)} 나머지 ${n % d} → ${toMixedHTML(n, d)}`);
+  return { n, d };
+}
+
+// 대분수끼리 결과(자연수 W, 분수 r/d)를 정리
+function finishMixed(W, r, d, steps) {
+  if (r === 0) return { n: W, d: 1 };
+  const g = gcd(r, d);
+  if (g > 1) {
+    steps.push(`분수 부분을 약분해요 (÷${g}): ${M(W, r, d)} = ${M(W, r / g, d / g)}`);
+    r /= g; d /= g;
+  }
+  return { n: W * d + r, d };
+}
+
+function answerHTML(a) {
+  if (a.d === 1) return String(a.n);
+  return a.n > a.d ? `${F(a.n, a.d)} = ${toMixedHTML(a.n, a.d)}` : F(a.n, a.d);
+}
+
+// ===== 문제 종류 =====
+function sameAdd() {
+  const d = rand(3, 12), a = rand(1, d - 1), b = rand(1, d - 1);
+  const steps = [];
+  if (Math.random() < 0.35) {               // 대분수
+    const w1 = rand(1, 3), w2 = rand(1, 3);
+    let W = w1 + w2, s = a + b;
+    steps.push(`자연수끼리 더해요: ${w1} + ${w2} = ${W}`);
+    steps.push(`분수끼리 더해요: ${F(a, d)} + ${F(b, d)} = ${F(s, d)}`);
+    if (s >= d) {
+      steps.push(`${F(s, d)} = ${M(1, s - d, d)} 이니까 자연수에 1을 더해요 → ${M(W + 1, s - d, d)}`);
+      W += 1; s -= d;
+    } else steps.push(`합치면 → ${M(W, s, d)}`);
+    return { tag: '분모가 같은 대분수의 덧셈', q: `${M(w1, a, d)} + ${M(w2, b, d)}`, ans: finishMixed(W, s, d, steps), steps };
+  }
+  steps.push(`분모가 같으니까 분모는 그대로, 분자끼리 더해요: ${a} + ${b} = ${a + b} → ${F(a + b, d)}`);
+  return { tag: '분모가 같은 분수의 덧셈', q: `${F(a, d)} + ${F(b, d)}`, ans: finishSteps(a + b, d, steps), steps };
+}
+
+function sameSub() {
+  const d = rand(3, 12), steps = [];
+  if (Math.random() < 0.35) {               // 대분수 (받아내림 포함)
+    const w1 = rand(2, 4), w2 = rand(1, w1 - 1);
+    let a = rand(1, d - 1), b = rand(1, d - 1);
+    while (a === b) b = rand(1, d - 1);
+    let W1 = w1, A = a;
+    if (a < b) {
+      steps.push(`분수 부분끼리 뺄 수 없어요 (${a} < ${b}). 자연수에서 1(= ${F(d, d)})을 빌려와요: ${M(w1, a, d)} = ${M(w1 - 1, a + d, d)}`);
+      W1 = w1 - 1; A = a + d;
+    }
+    const W = W1 - w2, r = A - b;
+    steps.push(`자연수끼리 빼요: ${W1} − ${w2} = ${W}`);
+    steps.push(`분수끼리 빼요: ${F(A, d)} − ${F(b, d)} = ${F(r, d)}`);
+    steps.push(`합치면 → ${M(W, r, d)}`);
+    return { tag: a < b ? '대분수의 뺄셈 (받아내림)' : '분모가 같은 대분수의 뺄셈', q: `${M(w1, a, d)} − ${M(w2, b, d)}`, ans: finishMixed(W, r, d, steps), steps };
+  }
+  const a = rand(2, d - 1), b = rand(1, a - 1);
+  steps.push(`분모가 같으니까 분모는 그대로, 분자끼리 빼요: ${a} − ${b} = ${a - b} → ${F(a - b, d)}`);
+  return { tag: '분모가 같은 분수의 뺄셈', q: `${F(a, d)} − ${F(b, d)}`, ans: finishSteps(a - b, d, steps), steps };
+}
+
+function reduceQ() {
+  let a, b;
+  do { b = rand(2, 9); a = rand(1, b - 1); } while (gcd(a, b) !== 1);
+  const k = rand(2, 6), n = a * k, d = b * k;
+  const steps = [
+    `분자 ${n}, 분모 ${d}의 최대공약수(공약수 중 가장 큰 수) = <b>${k}</b>`,
+    `분모와 분자를 ${k}로 나눠요: ${F(n, d)} = ${F(`${n} ÷ ${k}`, `${d} ÷ ${k}`)} = ${F(a, b)}`,
+  ];
+  return { tag: '약분해서 기약분수로', q: F(n, d), ans: { n: a, d: b }, steps, noWhole: true };
+}
+
+function equivQ() {
+  const b = rand(2, 9), a = rand(1, b - 1), k = rand(2, 5);
+  if (Math.random() < 0.5) {   // 곱하기
+    return {
+      tag: '크기가 같은 분수 (곱하기)', q: `${F(a, b)} = ${F('□', b * k)}`,
+      ans: { n: a * k, d: b * k }, fixedDen: b * k, noWhole: true,
+      steps: [`분모를 ${b} → ${b * k}로 만들려면 <b>×${k}</b>`,
+              `분자에도 똑같이 ×${k}: ${a} × ${k} = ${a * k} → ${F(a * k, b * k)}`],
+    };
+  }
+  return {                     // 나누기
+    tag: '크기가 같은 분수 (나누기)', q: `${F(a * k, b * k)} = ${F('□', b)}`,
+    ans: { n: a, d: b }, fixedDen: b, noWhole: true,
+    steps: [`분모를 ${b * k} → ${b}로 만들려면 <b>÷${k}</b>`,
+            `분자에도 똑같이 ÷${k}: ${a * k} ÷ ${k} = ${a} → ${F(a, b)}`],
+  };
+}
+
+function pickDiffDens() {
+  let b, e;
+  do { b = rand(2, 10); e = rand(2, 10); } while (b === e || lcm(b, e) > 36);
+  return [b, e];
+}
+
+function convertStep(a, b, c, e, L) {
+  const p = x => L / x;
+  const one = (n, d) => d === L ? `${F(n, d)} → 그대로` : `${F(n, d)} = ${F(`${n} × ${p(d)}`, `${d} × ${p(d)}`)} = ${F(n * p(d), L)}`;
+  return `통분해요 (분모 ${b}, ${e}의 최소공배수 <b>${L}</b>을 공통분모로): ${one(a, b)}, &nbsp;${one(c, e)}`;
+}
+
+function diffAdd() {
+  const [b, e] = pickDiffDens(), a = rand(1, b - 1), c = rand(1, e - 1), L = lcm(b, e);
+  const x = a * L / b, y = c * L / e, steps = [convertStep(a, b, c, e, L)];
+  steps.push(`분자끼리 더해요: ${F(x, L)} + ${F(y, L)} = ${F(x + y, L)}`);
+  return { tag: '분모가 다른 분수의 덧셈', q: `${F(a, b)} + ${F(c, e)}`, ans: finishSteps(x + y, L, steps), steps };
+}
+
+function diffSub() {
+  let b, e, a, c;
+  do { [b, e] = pickDiffDens(); a = rand(1, b - 1); c = rand(1, e - 1); } while (a * e <= c * b);
+  const L = lcm(b, e), x = a * L / b, y = c * L / e, steps = [convertStep(a, b, c, e, L)];
+  steps.push(`분자끼리 빼요: ${F(x, L)} − ${F(y, L)} = ${F(x - y, L)}`);
+  return { tag: '분모가 다른 분수의 뺄셈', q: `${F(a, b)} − ${F(c, e)}`, ans: finishSteps(x - y, L, steps), steps };
+}
+
+// 쉬운 것 → 어려운 것 순서로 20문제
+const plan = [[equivQ, 2], [reduceQ, 3], [sameAdd, 4], [sameSub, 4], [diffAdd, 4], [diffSub, 3]];
+const problems = [];
+plan.forEach(([fn, cnt]) => {
+  const seen = new Set();
+  for (let i = 0; i < cnt; i++) {
+    let p, tries = 0;
+    do { p = fn(); } while (seen.has(p.q) && ++tries < 20);
+    seen.add(p.q); problems.push(p);
+  }
+});
+
+// ===== 답 확인 =====
+function judge(p, wStr, nStr, dStr) {
+  if (wStr === '' && nStr === '' && dStr === '') return { st: 'empty', msg: '답을 써 주세요!' };
+  if ((nStr === '') !== (dStr === '')) return { st: 'empty', msg: '분자와 분모를 모두 써 주세요!' };
+  const w = wStr === '' ? 0 : Number(wStr);
+  const hasFrac = nStr !== '';
+  const n = hasFrac ? Number(nStr) : 0, d = hasFrac ? Number(dStr) : 1;
+  if (![w, n, d].every(Number.isInteger) || w < 0 || n < 0) return { st: 'empty', msg: '0 이상의 자연수로 써 주세요!' };
+  if (d === 0) return { st: 'empty', msg: '분모에는 0을 쓸 수 없어요!' };
+
+  const same = (w * d + n) * p.ans.d === p.ans.n * d;
+  if (!same) return { st: 'wrong', msg: '❌ 다시 풀어 보세요' };
+  if (p.fixedDen) return { st: 'ok', msg: '⭕ 정답!' };
+  if (hasFrac && n === 0) return { st: 'almost', msg: '🟡 값은 맞아요! 분자가 0이면 자연수만 써요.' };
+  if (hasFrac && w > 0 && n >= d) return { st: 'almost', msg: '🟡 값은 맞아요! 대분수의 분수 부분은 진분수로 써요.' };
+  if (hasFrac && n % d === 0) return { st: 'almost', msg: `🟡 값은 맞아요! 자연수 ${n / d} 로 나타내 보세요.` };
+  if (hasFrac && gcd(n, d) > 1) return { st: 'almost', msg: '🟡 값은 맞아요! 약분을 더 해 보세요.' };
+  return { st: 'ok', msg: '⭕ 정답!' };
+}
+
+// ===== 화면 =====
+const list = document.getElementById('list');
+document.getElementById('total').textContent = problems.length;
+
+problems.forEach((p, i) => {
+  const li = document.createElement('li');
+  li.className = 'q';
+  const whole = p.noWhole ? '' : `<input class="whole" type="number" min="0" inputmode="numeric" aria-label="${i + 1}번 자연수" placeholder="">`;
+  const den = p.fixedDen ? `<input class="den" type="number" value="${p.fixedDen}" readonly tabindex="-1" aria-label="${i + 1}번 분모">`
+                         : `<input class="den" type="number" min="1" inputmode="numeric" aria-label="${i + 1}번 분모">`;
+  li.innerHTML = `
+    <span class="tag">${p.tag}</span>
+    <div class="line">
+      <span class="num">${i + 1}.</span>
+      <span class="expr">${p.q} =</span>
+      <span class="ans">${whole}<span class="stack"><input class="nume" type="number" min="0" inputmode="numeric" aria-label="${i + 1}번 분자"><hr>${den}</span></span>
+      <button class="check-btn">확인</button>
+      <span class="result"></span>
+    </div>
+    ${p.noWhole ? '' : '<div class="hint">왼쪽 칸: 자연수 (대분수일 때) · 오른쪽: 분자 / 분모</div>'}`;
+  const get = sel => { const el = li.querySelector(sel); return el ? el.value.trim() : ''; };
+  const result = li.querySelector('.result');
+
+  function check() {
+    const r = judge(p, get('.whole'), get('.nume'), get('.den'));
+    li.classList.remove('correct', 'wrong', 'almost');
+    result.className = 'result ' + ({ ok: 'ok', wrong: 'no', almost: 'mid', empty: 'no' })[r.st];
+    result.textContent = r.msg;
+    if (r.st === 'empty') return;
+    p.correct = r.st === 'ok';
+    li.classList.add(r.st === 'ok' ? 'correct' : r.st === 'wrong' ? 'wrong' : 'almost');
+    if (p.correct) {
+      const next = list.querySelector('li.q:not(.correct) input:not([readonly])');
+      if (next) next.focus();
+    } else if (r.st === 'wrong') {
+      p.tries = (p.tries || 0) + 1;
+      if (p.tries >= 2) {
+        const show = document.createElement('button');
+        show.className = 'small-btn'; show.textContent = '정답 · 풀이 보기';
+        show.onclick = () => {
+          show.outerHTML = `<span class="answer">정답: ${answerHTML(p.ans)}</span>`;
+          if (!li.querySelector('.solution')) {
+            li.insertAdjacentHTML('beforeend',
+              `<div class="solution"><b>🪜 풀이</b><ol>${p.steps.map(s => `<li>${s}</li>`).join('')}</ol></div>`);
+          }
+        };
+        result.append(' ', show);
+      }
+    }
+    updateScore();
+  }
+  li.querySelector('.check-btn').onclick = check;
+  li.querySelectorAll('input').forEach(inp => inp.addEventListener('keydown', e => { if (e.key === 'Enter') check(); }));
+  list.appendChild(li);
+});
+
+function updateScore() {
+  const n = problems.filter(p => p.correct).length;
+  document.getElementById('score').textContent = n;
+  document.getElementById('done').style.display = n === problems.length ? 'block' : 'none';
+}
+</script>
+</body>
+</html>

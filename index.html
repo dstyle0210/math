@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>수학 공부방</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 24px 16px 60px;
+    font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+    background: #f4f7fb; color: #222;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; }
+  header { text-align: center; margin: 10px 0 26px; }
+  h1 { margin: 0 0 6px; font-size: 34px; color: #2b5cab; }
+  .sub { color: #666; }
+  h2 { font-size: 22px; margin: 26px 0 10px; }
+  .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .card {
+    display: block; text-decoration: none; color: #222;
+    background: #fff; border-radius: 16px; padding: 22px 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.07); border: 3px solid transparent;
+    transition: transform .1s;
+  }
+  .card:hover { transform: translateY(-2px); }
+  .card .icon { font-size: 40px; }
+  .card .title { font-size: 22px; font-weight: bold; margin: 6px 0 4px; }
+  .card .desc { font-size: 15px; color: #666; line-height: 1.5; }
+  .card.learn:hover { border-color: #38c172; }
+  .card.practice:hover { border-color: #2b5cab; }
+  .tip { margin-top: 28px; text-align: center; color: #666; font-size: 15px; }
+  @media (max-width: 520px) { .cards { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="topnav"><a href="index.html" class="on">🏠 처음</a><a href="calc-study.html">📘 사칙연산 배우기</a><a href="calc-practice.html">✏️ 사칙연산 문제풀이</a><a href="divisor-study.html">🔢 약수·배수 배우기</a><a href="divisor-practice.html">🧩 약수·배수 문제풀이</a><a href="fraction-study.html">🍕 분수 배우기</a><a href="fraction-practice.html">📝 분수 문제풀이</a></nav>
+
+  <header>
+    <h1>🧮 수학 공부방</h1>
+    <div class="sub">먼저 배우고, 문제를 풀어 봐요!</div>
+  </header>
+
+  <h2>➕➖✖️➗ 사칙연산</h2>
+  <div class="cards">
+    <a class="card learn" href="calc-study.html">
+      <div class="icon">📘</div>
+      <div class="title">사칙연산 배우기</div>
+      <div class="desc">받아올림·받아내림, 곱셈·나눗셈, 계산 순서와 괄호, 한 단계씩 풀어 보기</div>
+    </a>
+    <a class="card practice" href="calc-practice.html">
+      <div class="icon">✏️</div>
+      <div class="title">사칙연산 문제풀이</div>
+      <div class="desc">20문제 · 괄호가 있는 식과 없는 식 · 새로고침하면 새 문제</div>
+    </a>
+  </div>
+
+  <h2>🔢 약수와 배수</h2>
+  <div class="cards">
+    <a class="card learn" href="divisor-study.html">
+      <div class="icon">🔢</div>
+      <div class="title">약수·배수 배우기</div>
+      <div class="desc">약수와 배수, 공약수와 최대공약수, 공배수와 최소공배수, 나눗셈 사다리</div>
+    </a>
+    <a class="card practice" href="divisor-practice.html">
+      <div class="icon">🧩</div>
+      <div class="title">약수·배수 문제풀이</div>
+      <div class="desc">20문제 · 약수·배수 구하기 · 최대공약수·최소공배수 · 생활 속 문장제</div>
+    </a>
+  </div>
+
+  <h2>🍕 분수</h2>
+  <div class="cards">
+    <a class="card learn" href="fraction-study.html">
+      <div class="icon">🍕</div>
+      <div class="title">분수 배우기</div>
+      <div class="desc">분수의 뜻, 크기가 같은 분수, 약분과 통분, 분수의 덧셈과 뺄셈</div>
+    </a>
+    <a class="card practice" href="fraction-practice.html">
+      <div class="icon">📝</div>
+      <div class="title">분수 문제풀이</div>
+      <div class="desc">20문제 · 약분 · 크기가 같은 분수 · 분모가 같은/다른 분수의 덧셈과 뺄셈</div>
+    </a>
+  </div>
+
+  <p class="tip">💡 문제를 두 번 틀리면 "정답 보기"와 "풀이 보기"가 나와요.</p>
+</div>
+</body>
+</html>

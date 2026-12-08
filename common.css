@@ -1,0 +1,44 @@
+/* 모든 페이지 공통: 맨 위 메뉴 */
+.topnav {
+  display: flex; flex-wrap: wrap; gap: 6px; justify-content: center;
+  margin: 0 auto 18px; max-width: 900px;
+}
+.topnav a {
+  text-decoration: none; font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  font-size: 15px; font-weight: bold; color: #444;
+  background: #fff; border: 2px solid #dde3ee; border-radius: 999px; padding: 6px 14px;
+}
+.topnav a:hover { border-color: #2b5cab; color: #2b5cab; }
+.topnav a.on { background: #2b5cab; border-color: #2b5cab; color: #fff; }
+
+/* 분수 모양 (세로로 쌓기) */
+.frac {
+  display: inline-flex; flex-direction: column; align-items: center;
+  vertical-align: middle; line-height: 1.1; margin: 0 3px; font-size: .9em;
+}
+.frac > span { padding: 0 4px; }
+.frac > span:first-child { border-bottom: 2px solid currentColor; }
+.mixed { display: inline-flex; align-items: center; white-space: nowrap; }
+
+/* 분수 막대 그림 */
+.bars { display: flex; flex-direction: column; gap: 4px; margin: 6px 0; }
+.bar { display: grid; height: 30px; border: 2px solid #555; border-radius: 4px; overflow: hidden; }
+.bar > div { border-right: 1px solid #555; }
+.bar > div:last-child { border-right: none; }
+
+/* 약수·배수: 수 동그라미 */
+.chip {
+  display: inline-block; min-width: 34px; text-align: center; margin: 2px 3px;
+  padding: 1px 8px; border-radius: 999px; background: #eef1f6; font-weight: bold;
+}
+.chip.on { background: #ffd43b; box-shadow: 0 0 0 2px #f59f00 inset; }
+
+/* 나눗셈 사다리 */
+.ladder-wrap { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; margin: 8px 0; }
+table.ladder { border-collapse: collapse; font-size: 24px; font-family: Consolas, monospace; }
+table.ladder td { padding: 2px 12px; text-align: center; }
+table.ladder td.p { color: #e3342f; font-weight: bold; }
+table.ladder tr:not(:last-child) td.v { border-bottom: 2px solid #333; }
+table.ladder tr:not(:last-child) td.p + td.v { border-left: 2px solid #333; }
+table.ladder td.last { color: #2b5cab; font-weight: bold; }
+.ladder-desc { font-size: 17px; line-height: 1.9; }

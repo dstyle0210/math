@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>사칙연산 배우기</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 24px 16px 80px;
+    font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+    background: #f4f7fb; color: #222; line-height: 1.7; font-size: 18px;
+  }
+  .wrap { max-width: 780px; margin: 0 auto; }
+  header { text-align: center; margin-bottom: 16px; }
+  h1 { margin: 0 0 4px; font-size: 30px; color: #2b5cab; }
+  .sub { color: #666; font-size: 15px; }
+  .bar-nav {
+    position: sticky; top: 0; z-index: 5;
+    display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; align-items: center;
+    background: #fff; border-radius: 12px; padding: 10px; margin-bottom: 18px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.08);
+  }
+  .bar-nav a {
+    text-decoration: none; color: #2b5cab; font-size: 15px; font-weight: bold;
+    padding: 6px 10px; border-radius: 8px; background: #eef3fb;
+  }
+  .bar-nav a:hover { background: #dce7f8; }
+  .bar-nav a.go { background: #2b5cab; color: #fff; }
+  section {
+    background: #fff; border-radius: 14px; padding: 20px 22px; margin-bottom: 18px;
+    box-shadow: 0 1px 4px rgba(0,0,0,.06); scroll-margin-top: 80px;
+  }
+  h2 { margin: 0 0 10px; font-size: 24px; }
+  h3 { margin: 18px 0 6px; font-size: 19px; color: #444; }
+  p { margin: 8px 0; }
+  .tip {
+    background: #fff8e1; border-left: 5px solid #ffb020; border-radius: 8px;
+    padding: 10px 14px; margin: 12px 0;
+  }
+  .rule {
+    background: #eef6ff; border-left: 5px solid #2b5cab; border-radius: 8px;
+    padding: 10px 14px; margin: 12px 0;
+  }
+  .warn {
+    background: #fdf1f1; border-left: 5px solid #e3342f; border-radius: 8px;
+    padding: 10px 14px; margin: 12px 0;
+  }
+  .big { font-size: 24px; font-weight: bold; letter-spacing: 1px; }
+  .ok { color: #1f9d55; font-weight: bold; }
+  .no { color: #e3342f; font-weight: bold; }
+  .p { color: #d97706; font-weight: bold; }
+  ol.steps { padding-left: 22px; margin: 8px 0; }
+  ol.steps li { margin: 4px 0; }
+
+  /* 세로셈 */
+  .vert-row { display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start; }
+  table.vert { border-collapse: collapse; font-size: 28px; font-family: Consolas, monospace; margin: 8px 0; }
+  table.vert td { width: 38px; height: 40px; text-align: center; padding: 0; }
+  table.vert tr.carry td { font-size: 16px; color: #e3342f; height: 22px; font-weight: bold; }
+  table.vert tr.line td { border-top: 3px solid #333; }
+  table.vert tr.ans td { color: #2b5cab; font-weight: bold; }
+  table.vert .strike { text-decoration: line-through; color: #999; }
+  .vert-desc { flex: 1; min-width: 240px; }
+
+  /* 사과 그림 (곱셈/나눗셈) */
+  .groups { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0; }
+  .group { border: 2px dashed #aab; border-radius: 10px; padding: 4px 8px; font-size: 22px; }
+
+  /* 단계별 풀이 */
+  .solver-input { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+  .solver-input input {
+    flex: 1; min-width: 200px; font-size: 20px; padding: 8px 12px;
+    border: 2px solid #ccd; border-radius: 8px; font-family: inherit;
+  }
+  button {
+    font-family: inherit; font-size: 16px; cursor: pointer;
+    border: none; border-radius: 10px; padding: 10px 16px; font-weight: bold;
+  }
+  .btn-blue { background: #2b5cab; color: #fff; }
+  .btn-yellow { background: #ffb020; color: #222; }
+  .btn-gray { background: #e5e7eb; color: #222; }
+  button:disabled { opacity: .4; cursor: default; }
+  .step-list { list-style: none; padding: 0; margin: 12px 0; }
+  .step-list li {
+    padding: 10px 14px; border-radius: 10px; background: #f7f9fc; margin-bottom: 8px;
+  }
+  .step-list .expr { font-size: 24px; letter-spacing: 1px; }
+  .step-list .why { font-size: 15px; color: #555; }
+  .hl { background: #ffe58a; border-radius: 6px; padding: 0 4px; }
+  .final { background: #e9f9ef !important; }
+  .msg { color: #e3342f; font-weight: bold; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="topnav"><a href="index.html">🏠 처음</a><a href="calc-study.html" class="on">📘 사칙연산 배우기</a><a href="calc-practice.html">✏️ 사칙연산 문제풀이</a><a href="divisor-study.html">🔢 약수·배수 배우기</a><a href="divisor-practice.html">🧩 약수·배수 문제풀이</a><a href="fraction-study.html">🍕 분수 배우기</a><a href="fraction-practice.html">📝 분수 문제풀이</a></nav>
+  <header>
+    <h1>📘 사칙연산 배우기</h1>
+    <div class="sub">덧셈, 뺄셈, 곱셈, 나눗셈과 계산 순서를 하나씩 알아봐요!</div>
+  </header>
+
+  <nav class="bar-nav">
+    <a href="#add">➕ 덧셈</a>
+    <a href="#sub">➖ 뺄셈</a>
+    <a href="#mul">✖️ 곱셈</a>
+    <a href="#div">➗ 나눗셈</a>
+    <a href="#order">🔢 계산 순서</a>
+    <a href="#paren">( ) 괄호</a>
+    <a href="#steps">🪜 한 단계씩 풀기</a>
+    <a href="calc-practice.html" class="go">✏️ 문제 풀러 가기</a>
+  </nav>
+
+  <!-- 덧셈 -->
+  <section id="add">
+    <h2>➕ 덧셈 — 받아올림</h2>
+    <p>덧셈은 <b>두 수를 합치는 것</b>이에요. 큰 수를 더할 때는 <b>자리를 맞춰서 세로로</b> 쓰고, <b>일의 자리부터</b> 더해요.</p>
+    <div class="vert-row">
+      <table class="vert">
+        <tr class="carry"><td></td><td>1</td><td>1</td><td></td></tr>
+        <tr><td></td><td>3</td><td>5</td><td>7</td></tr>
+        <tr><td>+</td><td>2</td><td>6</td><td>8</td></tr>
+        <tr class="line ans"><td></td><td>6</td><td>2</td><td>5</td></tr>
+      </table>
+      <div class="vert-desc">
+        <ol class="steps">
+          <li><b>일의 자리:</b> 7 + 8 = 15 → <b>5</b>를 쓰고, 10은 십의 자리로 <span class="no">1</span> 올려요.</li>
+          <li><b>십의 자리:</b> 5 + 6 + <span class="no">1</span> = 12 → <b>2</b>를 쓰고, 백의 자리로 <span class="no">1</span> 올려요.</li>
+          <li><b>백의 자리:</b> 3 + 2 + <span class="no">1</span> = <b>6</b></li>
+        </ol>
+        <p class="big">357 + 268 = <span class="ok">625</span></p>
+      </div>
+    </div>
+    <div class="tip">💡 <b>받아올림:</b> 한 자리에서 더한 값이 10이 넘으면, 10을 묶어서 <b>바로 윗자리에 1</b>로 올려 줘요. 올린 숫자는 작게 써 두면 잊어버리지 않아요!</div>
+  </section>
+
+  <!-- 뺄셈 -->
+  <section id="sub">
+    <h2>➖ 뺄셈 — 받아내림</h2>
+    <p>뺄셈은 <b>큰 수에서 작은 수를 덜어내는 것</b>이에요. 덧셈처럼 자리를 맞추고 <b>일의 자리부터</b> 빼요.</p>
+    <div class="vert-row">
+      <table class="vert">
+        <tr class="carry"><td></td><td>4</td><td>9</td><td>13</td></tr>
+        <tr><td></td><td class="strike">5</td><td class="strike">0</td><td class="strike">3</td></tr>
+        <tr><td>−</td><td>2</td><td>6</td><td>8</td></tr>
+        <tr class="line ans"><td></td><td>2</td><td>3</td><td>5</td></tr>
+      </table>
+      <div class="vert-desc">
+        <ol class="steps">
+          <li><b>일의 자리:</b> 3에서 8을 뺄 수 없어요. 옆 자리에서 10을 빌려와야 해요.</li>
+          <li>그런데 십의 자리가 <b>0</b>이라 빌려줄 게 없어요! 그래서 <b>백의 자리</b>에서 빌려와요.<br>
+              5 → <span class="no">4</span>, 십의 자리 0 → 10, 그중 하나를 일의 자리로 주면 10 → <span class="no">9</span>, 일의 자리 3 → <span class="no">13</span></li>
+          <li><b>일의 자리:</b> 13 − 8 = <b>5</b></li>
+          <li><b>십의 자리:</b> 9 − 6 = <b>3</b></li>
+          <li><b>백의 자리:</b> 4 − 2 = <b>2</b></li>
+        </ol>
+        <p class="big">503 − 268 = <span class="ok">235</span></p>
+      </div>
+    </div>
+    <div class="tip">💡 <b>검산하기:</b> 뺄셈의 답이 맞는지 덧셈으로 확인할 수 있어요.<br>
+      235 + 268 = 503 이 나오니까 <span class="ok">정답!</span></div>
+  </section>
+
+  <!-- 곱셈 -->
+  <section id="mul">
+    <h2>✖️ 곱셈 — 같은 수를 여러 번 더하기</h2>
+    <p>곱셈은 <b>같은 수를 여러 번 더하는 것</b>을 짧게 쓴 거예요.</p>
+    <div class="groups">
+      <div class="group">🍎🍎🍎🍎</div><div class="group">🍎🍎🍎🍎</div><div class="group">🍎🍎🍎🍎</div>
+    </div>
+    <p>사과 4개씩 3묶음 → 4 + 4 + 4 = <b>4 × 3 = 12</b></p>
+
+    <h3>두 자리 수 × 한 자리 수</h3>
+    <div class="vert-row">
+      <table class="vert">
+        <tr class="carry"><td></td><td>4</td><td></td></tr>
+        <tr><td></td><td>4</td><td>7</td></tr>
+        <tr><td>×</td><td></td><td>6</td></tr>
+        <tr class="line ans"><td>2</td><td>8</td><td>2</td></tr>
+      </table>
+      <div class="vert-desc">
+        <ol class="steps">
+          <li><b>일의 자리:</b> 7 × 6 = 42 → <b>2</b>를 쓰고 <span class="no">4</span>를 올려요.</li>
+          <li><b>십의 자리:</b> 4 × 6 = 24, 올린 <span class="no">4</span>를 더해서 24 + 4 = <b>28</b></li>
+        </ol>
+        <p class="big">47 × 6 = <span class="ok">282</span></p>
+      </div>
+    </div>
+    <div class="tip">💡 <b>나눠서 곱하기:</b> 47은 40과 7이에요.<br>
+      40 × 6 = 240, 7 × 6 = 42 → 240 + 42 = <b>282</b> 로 머릿속으로도 계산할 수 있어요!</div>
+    <div class="tip">💡 곱셈은 순서를 바꿔도 답이 같아요. 4 × 3 = 3 × 4 = 12</div>
+  </section>
+
+  <!-- 나눗셈 -->
+  <section id="div">
+    <h2>➗ 나눗셈 — 똑같이 나누기</h2>
+    <p>나눗셈은 <b>똑같이 나누는 것</b>이에요.</p>
+    <div class="groups">
+      <div class="group">🍪🍪🍪🍪</div><div class="group">🍪🍪🍪🍪</div><div class="group">🍪🍪🍪🍪</div>
+    </div>
+    <p>쿠키 12개를 3명에게 똑같이 나누면 한 명에 4개 → <b>12 ÷ 3 = 4</b></p>
+
+    <div class="rule">📌 <b>나눗셈은 곱셈을 거꾸로 한 것!</b><br>
+      12 ÷ 3 = ? 은 "3에 무엇을 곱하면 12가 될까?" 와 같아요. → 3 × <b>4</b> = 12 이니까 답은 <b>4</b></div>
+
+    <h3>큰 수 나누기</h3>
+    <p><span class="big">96 ÷ 4</span> 는 96을 나누기 쉬운 수로 쪼개서 생각해요.</p>
+    <ol class="steps">
+      <li>96 = 80 + 16</li>
+      <li>80 ÷ 4 = <b>20</b>, &nbsp;16 ÷ 4 = <b>4</b></li>
+      <li>20 + 4 = <b>24</b></li>
+    </ol>
+    <p class="big">96 ÷ 4 = <span class="ok">24</span></p>
+    <div class="tip">💡 <b>검산하기:</b> 답에 나누는 수를 곱하면 처음 수가 나와야 해요.<br>
+      24 × 4 = 96 이니까 <span class="ok">정답!</span></div>
+  </section>
+
+  <!-- 계산 순서 -->
+  <section id="order">
+    <h2>🔢 계산 순서 — 여러 연산이 섞여 있을 때</h2>
+    <p>+, −, ×, ÷ 가 한 식에 섞여 있으면 <b>정해진 순서</b>대로 계산해야 해요. 순서를 틀리면 답이 달라져요!</p>
+    <div class="rule">
+      📌 <b>계산 순서 약속</b>
+      <ol class="steps">
+        <li><span class="p">( 괄호 )</span> 안을 <b>가장 먼저</b></li>
+        <li><b>× 와 ÷</b> 를 그다음에 (왼쪽부터 차례로)</li>
+        <li><b>+ 와 −</b> 를 마지막에 (왼쪽부터 차례로)</li>
+      </ol>
+    </div>
+
+    <h3>예제: 20 − 3 × 4 + 6 ÷ 2</h3>
+    <ol class="steps">
+      <li>× 와 ÷ 먼저: 20 − <span class="hl">3 × 4</span> + <span class="hl">6 ÷ 2</span> → 20 − 12 + 3</li>
+      <li>왼쪽부터: <span class="hl">20 − 12</span> + 3 → 8 + 3</li>
+      <li>8 + 3 = <span class="ok">11</span></li>
+    </ol>
+    <div class="warn">❌ 왼쪽부터 그냥 계산하면: 20 − 3 = 17, 17 × 4 = 68 … 완전히 다른 답이 나와요!</div>
+
+    <h3>같은 단계끼리는 꼭 왼쪽부터!</h3>
+    <p>× 와 ÷ 는 서로 같은 단계라서, <b>나온 순서대로 왼쪽부터</b> 계산해요. + 와 − 도 마찬가지예요.</p>
+    <div class="tip">
+      <span class="big">24 ÷ 4 × 2</span><br>
+      <span class="ok">⭕ 맞는 방법:</span> 24 ÷ 4 = 6, &nbsp;6 × 2 = <b>12</b><br>
+      <span class="no">❌ 틀린 방법:</span> 4 × 2 = 8 을 먼저 하면 24 ÷ 8 = 3
+    </div>
+    <div class="tip">
+      <span class="big">15 − 5 + 3</span><br>
+      <span class="ok">⭕ 맞는 방법:</span> 15 − 5 = 10, &nbsp;10 + 3 = <b>13</b><br>
+      <span class="no">❌ 틀린 방법:</span> 5 + 3 = 8 을 먼저 하면 15 − 8 = 7
+    </div>
+  </section>
+
+  <!-- 괄호 -->
+  <section id="paren">
+    <h2>( ) 괄호 — "나 먼저 계산해 줘!"</h2>
+    <p>괄호는 <b>"이 부분을 가장 먼저 계산하세요"</b> 라는 표시예요. 괄호가 있으면 ×, ÷ 보다도 먼저 계산해요.</p>
+    <div class="vert-row">
+      <div class="tip" style="flex:1; min-width:240px">
+        <b>괄호 없음</b><br>
+        <span class="big">20 − 3 × 4</span><br>
+        = 20 − 12<br>
+        = <span class="ok">8</span>
+      </div>
+      <div class="tip" style="flex:1; min-width:240px">
+        <b>괄호 있음</b><br>
+        <span class="big"><span class="p">(</span>20 − 3<span class="p">)</span> × 4</span><br>
+        = 17 × 4<br>
+        = <span class="ok">68</span>
+      </div>
+    </div>
+    <p>숫자와 기호가 똑같아도 <b>괄호가 있느냐 없느냐에 따라 답이 달라져요!</b></p>
+
+    <h3>예제: 5 × (11 − 6) + 12 ÷ 4</h3>
+    <ol class="steps">
+      <li>괄호 먼저: 5 × <span class="hl">(11 − 6)</span> + 12 ÷ 4 → 5 × 5 + 12 ÷ 4</li>
+      <li>× 와 ÷: <span class="hl">5 × 5</span> + <span class="hl">12 ÷ 4</span> → 25 + 3</li>
+      <li>25 + 3 = <span class="ok">28</span></li>
+    </ol>
+    <div class="tip">💡 <b>문제 푸는 요령:</b> 먼저 식을 보고 괄호에 동그라미, × 와 ÷ 에 밑줄을 그어 두세요. 그러면 어디부터 계산할지 한눈에 보여요!</div>
+  </section>
+
+  <!-- 단계별 풀이 -->
+  <section id="steps">
+    <h2>🪜 한 단계씩 풀어 보기</h2>
+    <p>식을 넣고 <b>다음 단계</b> 버튼을 누르면, 어디를 먼저 계산하는지 <span class="hl">노란색</span>으로 보여줘요.
+      <br><span style="font-size:15px;color:#666">× 대신 *, ÷ 대신 / 를 써도 돼요.</span></p>
+    <div class="solver-input">
+      <input id="exprInput" placeholder="예: (18 + 6) ÷ 4 - 2 × 3">
+      <button class="btn-blue" id="startBtn">풀어 보기</button>
+      <button class="btn-gray" id="randomBtn">🎲 아무 식이나</button>
+    </div>
+    <div id="solverMsg" class="msg"></div>
+    <ul class="step-list" id="stepList"></ul>
+    <div style="display:flex; gap:8px; flex-wrap:wrap">
+      <button class="btn-yellow" id="nextBtn" disabled>다음 단계 ▶</button>
+      <button class="btn-gray" id="allBtn" disabled>끝까지 보기</button>
+    </div>
+  </section>
+
+  <p style="text-align:center"><a href="calc-practice.html" style="font-size:20px; font-weight:bold; color:#2b5cab">✏️ 이제 문제 풀러 가기 →</a></p>
+</div>
+
+<script src="gen.js"></script>
+<script>
+const clone = t => t.leaf ? leaf(t.v) : { ...t, l: clone(t.l), r: clone(t.r) };
+
+// 다음에 계산할 곳 고르기: 괄호 안(깊은 곳) → × ÷ → + −, 같으면 왼쪽부터
+function nextTarget(t) {
+  const cands = [];
+  let order = 0;
+  (function walk(n, depth) {
+    if (n.leaf) return;
+    const dl = depth + (needParens(n, n.l, false) ? 1 : 0);
+    const dr = depth + (needParens(n, n.r, true) ? 1 : 0);
+    walk(n.l, dl);
+    const pos = order++;
+    if (n.l.leaf && n.r.leaf) cands.push({ n, depth, pos });
+    walk(n.r, dr);
+  })(t, 0);
+  cands.sort((a, b) => b.depth - a.depth || PREC[b.n.op] - PREC[a.n.op] || a.pos - b.pos);
+  return cands[0];
+}
+
+// 식을 HTML로 (target 부분은 노란색)
+function toHTML(t, target) {
+  if (t.leaf) return String(t.v);
+  let ls = toHTML(t.l, target), rs = toHTML(t.r, target);
+  if (needParens(t, t.l, false)) ls = `<span class="p">(</span>${ls}<span class="p">)</span>`;
+  if (needParens(t, t.r, true))  rs = `<span class="p">(</span>${rs}<span class="p">)</span>`;
+  const s = `${ls} ${t.op} ${rs}`;
+  return t === target ? `<span class="hl">${s}</span>` : s;
+}
+
+const WHY = {
+  paren: '괄호 안을 가장 먼저 계산해요.',
+  muldiv: '× 와 ÷ 를 + 와 − 보다 먼저 계산해요. (같은 단계면 왼쪽부터)',
+  addsub: '+ 와 − 는 왼쪽부터 차례로 계산해요.',
+};
+
+let tree = null;
+const list = document.getElementById('stepList');
+const nextBtn = document.getElementById('nextBtn');
+const allBtn = document.getElementById('allBtn');
+const msg = document.getElementById('solverMsg');
+
+function showCurrent() {
+  const li = document.createElement('li');
+  if (tree.leaf) {
+    li.className = 'final';
+    li.innerHTML = `<div class="expr">= <span class="ok">${tree.v}</span></div><div class="why">🎉 다 풀었어요! 정답은 <b>${tree.v}</b></div>`;
+    nextBtn.disabled = allBtn.disabled = true;
+  } else {
+    const c = nextTarget(tree);
+    const reason = c.depth > 0 ? WHY.paren : PREC[c.n.op] === 2 ? WHY.muldiv : WHY.addsub;
+    const prefix = list.children.length ? '= ' : '';
+    li.innerHTML = `<div class="expr">${prefix}${toHTML(tree, c.n)}</div>
+      <div class="why">👉 ${reason} <b>${c.n.l.v} ${c.n.op} ${c.n.r.v} = ${c.n.v}</b></div>`;
+    tree._target = c.n;
+  }
+  list.appendChild(li);
+}
+
+function step() {
+  const n = tree._target;
+  if (!n) return;
+  if (n === tree) tree = leaf(n.v);
+  else { const v = n.v; delete n.op; delete n.l; delete n.r; n.leaf = true; n.v = v; }
+  delete tree._target;
+  showCurrent();
+}
+
+function start(text) {
+  list.innerHTML = ''; msg.textContent = '';
+  try {
+    tree = clone(parseExpr(text));
+  } catch (e) {
+    if (!(e instanceof Fail)) throw e;
+    tree = null; nextBtn.disabled = allBtn.disabled = true;
+    msg.textContent = '식을 이해하지 못했어요. 식이 바른지, 중간에 음수나 나누어떨어지지 않는 나눗셈이 없는지(999 이하) 확인해 주세요.';
+    return;
+  }
+  nextBtn.disabled = allBtn.disabled = tree.leaf;
+  showCurrent();
+}
+
+document.getElementById('startBtn').onclick = () => start(document.getElementById('exprInput').value);
+document.getElementById('exprInput').addEventListener('keydown', e => { if (e.key === 'Enter') start(e.target.value); });
+document.getElementById('randomBtn').onclick = () => {
+  const p = mixedProblem(Math.random() < 0.5);
+  document.getElementById('exprInput').value = p.text;
+  start(p.text);
+};
+nextBtn.onclick = step;
+allBtn.onclick = () => { while (tree && !tree.leaf) step(); };
+
+// 문제집에서 "풀이 보기"로 왔을 때: calc-study.html?expr=...#steps
+const q = new URLSearchParams(location.search).get('expr');
+if (q) {
+  document.getElementById('exprInput').value = q;
+  start(q);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>분수 배우기</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 24px 16px 80px;
+    font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+    background: #f4f7fb; color: #222; line-height: 1.8; font-size: 18px;
+  }
+  .wrap { max-width: 780px; margin: 0 auto; }
+  header { text-align: center; margin-bottom: 16px; }
+  h1 { margin: 0 0 4px; font-size: 30px; color: #c2410c; }
+  .sub { color: #666; font-size: 15px; }
+  .bar-nav {
+    position: sticky; top: 0; z-index: 5;
+    display: flex; flex-wrap: wrap; gap: 6px; justify-content: center;
+    background: #fff; border-radius: 12px; padding: 10px; margin-bottom: 18px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.08);
+  }
+  .bar-nav a {
+    text-decoration: none; color: #c2410c; font-size: 15px; font-weight: bold;
+    padding: 6px 10px; border-radius: 8px; background: #fff1e6;
+  }
+  .bar-nav a:hover { background: #ffe0c7; }
+  .bar-nav a.go { background: #c2410c; color: #fff; }
+  section {
+    background: #fff; border-radius: 14px; padding: 20px 22px; margin-bottom: 18px;
+    box-shadow: 0 1px 4px rgba(0,0,0,.06); scroll-margin-top: 80px;
+  }
+  h2 { margin: 0 0 10px; font-size: 24px; }
+  h3 { margin: 20px 0 6px; font-size: 19px; color: #444; }
+  p { margin: 8px 0; }
+  .tip  { background: #fff8e1; border-left: 5px solid #ffb020; border-radius: 8px; padding: 10px 14px; margin: 12px 0; }
+  .rule { background: #eef6ff; border-left: 5px solid #2b5cab; border-radius: 8px; padding: 10px 14px; margin: 12px 0; }
+  .warn { background: #fdf1f1; border-left: 5px solid #e3342f; border-radius: 8px; padding: 10px 14px; margin: 12px 0; }
+  .big { font-size: 26px; font-weight: bold; }
+  .ok { color: #1f9d55; font-weight: bold; }
+  .no { color: #e3342f; font-weight: bold; }
+  .hl { background: #ffe58a; border-radius: 6px; padding: 0 4px; }
+  ol.steps { padding-left: 24px; margin: 8px 0; }
+  ol.steps li { margin: 6px 0; }
+  .row { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; margin: 8px 0; }
+  .row .label { min-width: 70px; font-size: 22px; }
+  .kinds { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .kinds > div { background: #f7f9fc; border-radius: 10px; padding: 10px; text-align: center; }
+  .kinds b { display: block; }
+  .demo { background: #f7f9fc; border-radius: 12px; padding: 14px; margin: 12px 0; }
+  .demo button {
+    font-family: inherit; font-size: 18px; font-weight: bold; cursor: pointer;
+    border: none; border-radius: 10px; padding: 6px 14px; background: #ffb020;
+  }
+  .demo button:disabled { opacity: .4; cursor: default; }
+  @media (max-width: 560px) { .kinds { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="topnav"><a href="index.html">🏠 처음</a><a href="calc-study.html">📘 사칙연산 배우기</a><a href="calc-practice.html">✏️ 사칙연산 문제풀이</a><a href="divisor-study.html">🔢 약수·배수 배우기</a><a href="divisor-practice.html">🧩 약수·배수 문제풀이</a><a href="fraction-study.html" class="on">🍕 분수 배우기</a><a href="fraction-practice.html">📝 분수 문제풀이</a></nav>
+
+  <header>
+    <h1>🍕 분수 배우기</h1>
+    <div class="sub">분수의 뜻부터 약분, 통분, 분수의 덧셈과 뺄셈까지 차근차근 알아봐요!</div>
+  </header>
+
+  <nav class="bar-nav">
+    <a href="#what">분수란?</a>
+    <a href="#equal">크기가 같은 분수</a>
+    <a href="#reduce">약분</a>
+    <a href="#common">통분</a>
+    <a href="#same">분모가 같을 때 ±</a>
+    <a href="#diff">분모가 다를 때 ±</a>
+    <a href="fraction-practice.html" class="go">📝 문제 풀러 가기</a>
+  </nav>
+
+  <!-- 분수란 -->
+  <section id="what">
+    <h2>🍕 분수란?</h2>
+    <p>피자 한 판을 <b>똑같이 4조각</b>으로 나누고 그중 <b>3조각</b>을 먹었다면, 먹은 양은 {3/4} 이에요. "4분의 3"이라고 읽어요.</p>
+    [bar:3/4]
+    <div class="rule">
+      📌 {3/4} 에서<br>
+      &nbsp;&nbsp;• 아래 숫자 <b>4</b> = <b>분모</b> : 전체를 <b>똑같이 몇 개로 나누었는지</b><br>
+      &nbsp;&nbsp;• 위 숫자 <b>3</b> = <b>분자</b> : 그중 <b>몇 개</b>인지
+    </div>
+
+    <h3>분수의 종류</h3>
+    <div class="kinds">
+      <div><b>진분수</b><span class="big">{2/5}</span><br>분자 &lt; 분모<br>1보다 작아요</div>
+      <div><b>가분수</b><span class="big">{7/5}</span><br>분자 ≥ 분모<br>1과 같거나 커요</div>
+      <div><b>대분수</b><span class="big">{1 2/5}</span><br>자연수 + 진분수<br>"1과 5분의 2"</div>
+    </div>
+    <p>{7/5} 를 그림으로 보면 막대 1개 전체와 {2/5} 가 더 있어요. 그래서 {7/5} = {1 2/5} 예요.</p>
+    [bar:7/5:#4dabf7]
+
+    <h3>가분수 ↔ 대분수 바꾸기</h3>
+    <div class="tip">
+      <b>가분수 → 대분수:</b> 분자 ÷ 분모를 해요. <b>몫</b>이 자연수, <b>나머지</b>가 분자예요.<br>
+      {7/5} → 7 ÷ 5 = 1 나머지 2 → <span class="ok">{1 2/5}</span>
+    </div>
+    <div class="tip">
+      <b>대분수 → 가분수:</b> 자연수 × 분모 + 분자 가 새 분자예요.<br>
+      {1 2/5} → 1 × 5 + 2 = 7 → <span class="ok">{7/5}</span>
+    </div>
+  </section>
+
+  <!-- 크기가 같은 분수 -->
+  <section id="equal">
+    <h2>⚖️ 크기가 같은 분수</h2>
+    <p>아래 막대들은 칸 수는 다르지만 <b>색칠한 길이가 모두 같아요</b>. 그래서 모두 크기가 같은 분수예요.</p>
+    <div class="row"><span class="label">{1/2}</span>[bar:1/2:#51cf66]</div>
+    <div class="row"><span class="label">{2/4}</span>[bar:2/4:#51cf66]</div>
+    <div class="row"><span class="label">{3/6}</span>[bar:3/6:#51cf66]</div>
+    <div class="row"><span class="label">{4/8}</span>[bar:4/8:#51cf66]</div>
+    <div class="rule">📌 분모와 분자에 <b>똑같은 수를 곱하거나</b>, <b>똑같은 수로 나누어도</b> 분수의 크기는 변하지 않아요.</div>
+
+    <div class="demo">
+      <b>직접 해 보기:</b> {2/3} 의 분모와 분자에 같은 수를 곱해 봐요.
+      <div class="row">
+        <button id="mulDown">−</button>
+        <span>× <b id="mulK">1</b></span>
+        <button id="mulUp">+</button>
+        <span class="big" id="mulText"></span>
+      </div>
+      <div id="mulBar"></div>
+    </div>
+  </section>
+
+  <!-- 약분 -->
+  <section id="reduce">
+    <h2>✂️ 약분 — 분수를 간단하게</h2>
+    <p><b>약분</b>은 분모와 분자를 <b>공약수</b>(둘 다 나누어떨어지게 하는 수)로 나누어서 <b>간단한 분수</b>로 만드는 거예요. 크기는 그대로예요!</p>
+
+    <h3>예제: {12/18} 약분하기</h3>
+    <ol class="steps">
+      <li>12와 18을 모두 나누어떨어지게 하는 수(공약수)를 찾아요: <b>1, 2, 3, 6</b></li>
+      <li>조금씩 나누기: {12/18} → (÷2) → {6/9} → (÷3) → <span class="ok">{2/3}</span></li>
+      <li>한 번에 나누기: 가장 큰 공약수(<b>최대공약수</b>) <b>6</b>으로 나누면 → <span class="ok">{2/3}</span></li>
+    </ol>
+    <div class="row"><span class="label">{12/18}</span>[bar:12/18:#b197fc]</div>
+    <div class="row"><span class="label">{2/3}</span>[bar:2/3:#b197fc]</div>
+
+    <div class="rule">📌 <b>기약분수:</b> 분모와 분자의 공약수가 <b>1뿐이라서</b> 더 이상 약분할 수 없는 분수예요.<br>
+      {2/3}, {5/7}, {4/9} 는 기약분수예요. 분수 계산의 답은 보통 <b>기약분수</b>로 써요.</div>
+
+    <div class="tip">💡 <b>공약수 빨리 찾는 요령</b><br>
+      • 분모와 분자가 <b>둘 다 짝수</b>면 → 2로 나눌 수 있어요.<br>
+      • 각 자리 숫자를 더한 값이 <b>3의 배수</b>면 → 3으로 나눌 수 있어요. (예: 18 → 1+8=9)<br>
+      • 끝자리가 <b>0이나 5</b>면 → 5로 나눌 수 있어요.<br>
+      • 더 이상 나눌 수가 없을 때까지 계속 나눠요!</div>
+    <p>👉 약수, 공약수, 최대공약수가 헷갈리면 <a href="divisor-study.html#gcd">약수·배수 배우기</a>에서 자세히 알아봐요.</p>
+  </section>
+
+  <!-- 통분 -->
+  <section id="common">
+    <h2>🤝 통분 — 분모를 같게 만들기</h2>
+    <p><b>통분</b>은 분모가 다른 분수들을, 크기는 그대로 두고 <b>분모를 같게</b> 만드는 거예요. 같은 분모를 <b>공통분모</b>라고 해요.</p>
+
+    <h3>예제: {1/4}, {1/6} 통분하기</h3>
+    <ol class="steps">
+      <li>4의 배수: 4, 8, <span class="hl">12</span>, 16, 20, 24 …<br>
+          6의 배수: 6, <span class="hl">12</span>, 18, 24 …<br>
+          → 둘 다 들어있는 가장 작은 수(<b>최소공배수</b>)는 <b>12</b></li>
+      <li>{1/4} 은 분모 4에 <b>×3</b> 을 해야 12가 돼요. 분자에도 ×3 → <span class="ok">{3/12}</span></li>
+      <li>{1/6} 은 분모 6에 <b>×2</b> 를 해야 12가 돼요. 분자에도 ×2 → <span class="ok">{2/12}</span></li>
+    </ol>
+    <div class="row"><span class="label">{3/12}</span>[bar:3/12:#ff8787]</div>
+    <div class="row"><span class="label">{2/12}</span>[bar:2/12:#4dabf7]</div>
+
+    <div class="tip">💡 <b>쉬운 방법:</b> 두 분모를 곱해서 공통분모로 써도 돼요. 4 × 6 = 24 → {6/24}, {4/24}<br>
+      하지만 수가 커지니까 <b>최소공배수</b>를 쓰면 계산이 더 쉬워요.</div>
+    <p>👉 배수, 공배수, 최소공배수가 헷갈리면 <a href="divisor-study.html#lcm">약수·배수 배우기</a>에서 자세히 알아봐요.</p>
+
+    <h3>통분하면 크기 비교도 쉬워요</h3>
+    <p>{2/3}, {3/4} 중 어느 것이 더 클까요? 공통분모 12로 통분하면 {8/12}, {9/12} → <span class="ok">{3/4} 이 더 커요!</span></p>
+  </section>
+
+  <!-- 분모가 같은 분수 -->
+  <section id="same">
+    <h2>➕➖ 분모가 같은 분수의 덧셈과 뺄셈</h2>
+    <div class="rule">📌 분모가 같으면 <b>분모는 그대로</b> 두고, <b>분자끼리</b> 더하거나 빼요.</div>
+
+    <h3>덧셈: {2/7} + {3/7}</h3>
+    <div class="row"><span class="label">{2/7}</span>[bar:2/7:#ff8787]</div>
+    <div class="row"><span class="label">{3/7}</span>[bar:3/7:#4dabf7]</div>
+    <p>2조각 + 3조각 = 5조각 → <span class="big">{2/7} + {3/7} = <span class="ok">{5/7}</span></span></p>
+    <div class="warn">❌ 분모끼리 더하면 안 돼요! {2/7} + {3/7} ≠ {5/14}<br>조각의 크기(분모)는 그대로이고, 조각의 개수(분자)만 늘어나요.</div>
+
+    <h3>답이 1보다 커질 때: {5/6} + {4/6}</h3>
+    <ol class="steps">
+      <li>분자끼리: 5 + 4 = 9 → {9/6}</li>
+      <li>가분수를 대분수로: 9 ÷ 6 = 1 나머지 3 → {1 3/6}</li>
+      <li>약분: {3/6} 을 3으로 나누면 {1/2} → <span class="ok">{1 1/2}</span></li>
+    </ol>
+
+    <h3>뺄셈: {7/9} − {4/9}</h3>
+    <p>분자끼리 7 − 4 = 3 → {3/9} → 약분하면 <span class="ok">{1/3}</span></p>
+
+    <h3>대분수의 덧셈: {2 3/5} + {1 4/5}</h3>
+    <ol class="steps">
+      <li>자연수끼리: 2 + 1 = <b>3</b></li>
+      <li>분수끼리: {3/5} + {4/5} = {7/5} = {1 2/5}</li>
+      <li>합치기: 3 + {1 2/5} = <span class="ok">{4 2/5}</span></li>
+    </ol>
+
+    <h3>대분수의 뺄셈 (받아내림): {3 1/5} − {1 3/5}</h3>
+    <ol class="steps">
+      <li>{1/5} 에서 {3/5} 를 뺄 수 없어요!</li>
+      <li>자연수 3에서 1을 빌려와 분수로 바꿔요: 1 = {5/5} 이니까 {3 1/5} = {2 6/5}</li>
+      <li>자연수끼리 2 − 1 = 1, 분수끼리 {6/5} − {3/5} = {3/5} → <span class="ok">{1 3/5}</span></li>
+    </ol>
+    <div class="tip">💡 <b>다른 방법:</b> 대분수를 가분수로 바꿔서 계산해도 돼요.<br>
+      {3 1/5} − {1 3/5} = {16/5} − {8/5} = {8/5} = <span class="ok">{1 3/5}</span></div>
+  </section>
+
+  <!-- 분모가 다른 분수 -->
+  <section id="diff">
+    <h2>🔀 분모가 다른 분수의 덧셈과 뺄셈</h2>
+    <p>분모가 다르면 조각의 크기가 달라서 바로 더할 수 없어요. 먼저 <b>통분</b>해서 조각의 크기를 같게 만들어요!</p>
+    <div class="rule">📌 <b>계산 순서</b>
+      <ol class="steps">
+        <li><b>통분</b>해서 분모를 같게 만들어요.</li>
+        <li><b>분자끼리</b> 더하거나 빼요.</li>
+        <li><b>약분</b>할 수 있으면 약분해요.</li>
+        <li><b>가분수</b>가 나오면 대분수로 바꿔도 좋아요.</li>
+      </ol>
+    </div>
+
+    <h3>예제 1: {1/4} + {1/6}</h3>
+    <ol class="steps">
+      <li>통분 (공통분모 12): {1/4} = {3/12}, &nbsp;{1/6} = {2/12}</li>
+      <li>분자끼리: {3/12} + {2/12} = {5/12}</li>
+      <li>5와 12는 공약수가 1뿐 → 이미 기약분수! 답: <span class="ok">{5/12}</span></li>
+    </ol>
+
+    <h3>예제 2: {5/6} − {1/3}</h3>
+    <ol class="steps">
+      <li>통분 (공통분모 6): {1/3} = {2/6}</li>
+      <li>분자끼리: {5/6} − {2/6} = {3/6}</li>
+      <li>약분 (÷3): {3/6} = <span class="ok">{1/2}</span></li>
+    </ol>
+
+    <h3>예제 3: {3/4} + {2/3}</h3>
+    <ol class="steps">
+      <li>통분 (공통분모 12): {3/4} = {9/12}, &nbsp;{2/3} = {8/12}</li>
+      <li>분자끼리: {9/12} + {8/12} = {17/12}</li>
+      <li>대분수로: 17 ÷ 12 = 1 나머지 5 → <span class="ok">{1 5/12}</span></li>
+    </ol>
+    <div class="warn">❌ 분모끼리, 분자끼리 그냥 더하면 안 돼요! {1/2} + {1/3} ≠ {2/5}<br>
+      ⭕ 통분해서 {3/6} + {2/6} = <b>{5/6}</b></div>
+  </section>
+
+  <section>
+    <h2>📝 문제풀이에서 답 쓰는 방법</h2>
+    <p>• 답은 <b>기약분수</b>(약분을 다 한 분수)로 써요.</p>
+    <p>• 1보다 큰 답은 가분수({7/5})로 써도 되고, 대분수({1 2/5})로 써도 돼요.</p>
+    <p>• 답이 자연수(예: 2)면 자연수 칸에만 써요.</p>
+  </section>
+
+  <p style="text-align:center"><a href="fraction-practice.html" style="font-size:20px; font-weight:bold; color:#c2410c">📝 이제 분수 문제 풀러 가기 →</a></p>
+</div>
+
+<script src="frac.js"></script>
+<script>
+// 본문 속 {3/4}, {1 2/5}, [bar:3/4:#색] 표시를 그림으로 바꾸기
+document.querySelectorAll('section').forEach(sec => {
+  sec.innerHTML = sec.innerHTML
+    .replace(/\[bar:(\d+)\/(\d+)(?::(#\w+))?\]/g, (_, n, d, c) => bar(+n, +d, c || undefined))
+    .replace(/\{(\d+) (\d+)\/(\d+)\}/g, (_, w, n, d) => M(+w, +n, +d))
+    .replace(/\{(\d+)\/(\d+)\}/g, (_, n, d) => F(n, d));
+});
+
+// 크기가 같은 분수 직접 해 보기
+let k = 1;
+function drawMul() {
+  document.getElementById('mulK').textContent = k;
+  document.getElementById('mulText').innerHTML =
+    `${F(2, 3)} = ${F(`2 × ${k}`, `3 × ${k}`)} = ${F(2 * k, 3 * k)}`;
+  document.getElementById('mulBar').innerHTML = bar(2 * k, 3 * k, '#51cf66');
+  document.getElementById('mulDown').disabled = k <= 1;
+  document.getElementById('mulUp').disabled = k >= 5;
+}
+document.getElementById('mulUp').onclick = () => { if (k < 5) { k++; drawMul(); } };
+document.getElementById('mulDown').onclick = () => { if (k > 1) { k--; drawMul(); } };
+drawMul();
+</script>
+</body>
+</html>

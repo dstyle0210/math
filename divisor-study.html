@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>약수와 배수 배우기</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 24px 16px 80px;
+    font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+    background: #f4f7fb; color: #222; line-height: 1.8; font-size: 18px;
+  }
+  .wrap { max-width: 780px; margin: 0 auto; }
+  header { text-align: center; margin-bottom: 16px; }
+  h1 { margin: 0 0 4px; font-size: 30px; color: #6741d9; }
+  .sub { color: #666; font-size: 15px; }
+  .bar-nav {
+    position: sticky; top: 0; z-index: 5;
+    display: flex; flex-wrap: wrap; gap: 6px; justify-content: center;
+    background: #fff; border-radius: 12px; padding: 10px; margin-bottom: 18px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.08);
+  }
+  .bar-nav a {
+    text-decoration: none; color: #6741d9; font-size: 15px; font-weight: bold;
+    padding: 6px 10px; border-radius: 8px; background: #f3f0ff;
+  }
+  .bar-nav a:hover { background: #e5dbff; }
+  .bar-nav a.go { background: #6741d9; color: #fff; }
+  section {
+    background: #fff; border-radius: 14px; padding: 20px 22px; margin-bottom: 18px;
+    box-shadow: 0 1px 4px rgba(0,0,0,.06); scroll-margin-top: 80px;
+  }
+  h2 { margin: 0 0 10px; font-size: 24px; }
+  h3 { margin: 20px 0 6px; font-size: 19px; color: #444; }
+  p { margin: 8px 0; }
+  .tip  { background: #fff8e1; border-left: 5px solid #ffb020; border-radius: 8px; padding: 10px 14px; margin: 12px 0; }
+  .rule { background: #eef6ff; border-left: 5px solid #2b5cab; border-radius: 8px; padding: 10px 14px; margin: 12px 0; }
+  .story { background: #f3f0ff; border-left: 5px solid #6741d9; border-radius: 8px; padding: 10px 14px; margin: 12px 0; }
+  .ok { color: #1f9d55; font-weight: bold; }
+  .listrow { margin: 6px 0; }
+  .listrow .name { display: inline-block; min-width: 110px; font-weight: bold; }
+  .dots { display: flex; flex-wrap: wrap; gap: 22px; margin: 10px 0; }
+  .dots figure { margin: 0; text-align: center; font-size: 16px; }
+  .dot-grid { display: grid; gap: 4px; justify-content: center; margin-bottom: 4px; }
+  .dot-grid span { width: 14px; height: 14px; border-radius: 50%; background: #845ef7; display: block; }
+  table.tbl { border-collapse: collapse; margin: 8px 0; font-size: 17px; }
+  table.tbl td, table.tbl th { border: 1px solid #ccd; padding: 4px 10px; text-align: left; }
+  table.tbl th { background: #f3f0ff; }
+  .demo { background: #f7f9fc; border-radius: 12px; padding: 14px; margin: 12px 0; }
+  .demo input {
+    width: 90px; font-size: 20px; padding: 4px 8px; text-align: center;
+    border: 2px solid #ccd; border-radius: 8px; font-family: inherit;
+  }
+  .demo button {
+    font-family: inherit; font-size: 17px; font-weight: bold; cursor: pointer;
+    border: none; border-radius: 10px; padding: 8px 16px; background: #6741d9; color: #fff;
+  }
+  .msg { color: #e3342f; font-weight: bold; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="topnav"><a href="index.html">🏠 처음</a><a href="calc-study.html">📘 사칙연산 배우기</a><a href="calc-practice.html">✏️ 사칙연산 문제풀이</a><a href="divisor-study.html" class="on">🔢 약수·배수 배우기</a><a href="divisor-practice.html">🧩 약수·배수 문제풀이</a><a href="fraction-study.html">🍕 분수 배우기</a><a href="fraction-practice.html">📝 분수 문제풀이</a></nav>
+
+  <header>
+    <h1>🔢 약수와 배수 배우기</h1>
+    <div class="sub">약수, 배수, 공약수와 최대공약수, 공배수와 최소공배수를 알아봐요. 분수의 약분과 통분에 꼭 필요해요!</div>
+  </header>
+
+  <nav class="bar-nav">
+    <a href="#div">약수</a>
+    <a href="#mul">배수</a>
+    <a href="#gcd">공약수·최대공약수</a>
+    <a href="#lcm">공배수·최소공배수</a>
+    <a href="#ladder">나눗셈 사다리</a>
+    <a href="#try">직접 해 보기</a>
+    <a href="divisor-practice.html" class="go">🧩 문제 풀러 가기</a>
+  </nav>
+
+  <!-- 약수 -->
+  <section id="div">
+    <h2>🍬 약수 — 나누어떨어지게 하는 수</h2>
+    <p>사탕 12개를 친구들에게 <b>남김없이 똑같이</b> 나누어 줄 수 있는 사람 수를 생각해 봐요.</p>
+    <p>12 ÷ 1 = 12, &nbsp;12 ÷ 2 = 6, &nbsp;12 ÷ 3 = 4, &nbsp;12 ÷ 4 = 3, &nbsp;12 ÷ 6 = 2, &nbsp;12 ÷ 12 = 1 → 모두 나누어떨어져요!<br>
+       하지만 12 ÷ 5 = 2 … 나머지 2 → 나누어떨어지지 않아요.</p>
+    <div class="rule">📌 어떤 수를 <b>나누어떨어지게 하는 수</b>를 그 수의 <b>약수</b>라고 해요.<br>
+      12의 약수: <span id="div12"></span></div>
+
+    <h3>약수를 빠짐없이 찾는 방법: 곱셈 짝 찾기</h3>
+    <p>12개의 구슬을 직사각형 모양으로 늘어놓아 보면, 곱해서 12가 되는 짝이 보여요.</p>
+    <div class="dots" id="dots12"></div>
+    <p>1 × 12, &nbsp;2 × 6, &nbsp;3 × 4 → 짝에 나온 수를 모두 모으면 <b>1, 2, 3, 4, 6, 12</b></p>
+    <div class="tip">💡 1부터 차례로 나누어 보고, 짝을 찾으면 <b>양쪽 끝</b>에 같이 적어요. 가운데에서 만나면 끝!<br>
+      &nbsp;&nbsp;1, 2, 3, … 4, 6, 12 &nbsp;&nbsp;(1은 모든 수의 약수이고, 자기 자신도 항상 약수예요.)</div>
+  </section>
+
+  <!-- 배수 -->
+  <section id="mul">
+    <h2>🔁 배수 — 몇 배 한 수</h2>
+    <div class="rule">📌 어떤 수를 <b>1배, 2배, 3배, …</b> 한 수를 그 수의 <b>배수</b>라고 해요.<br>
+      4의 배수: <span id="mul4"></span> …</div>
+    <p>4 × 1 = 4, &nbsp;4 × 2 = 8, &nbsp;4 × 3 = 12, … 처럼 <b>곱셈구구</b>를 하면 배수가 나와요. 배수는 <b>끝없이 많아요!</b></p>
+
+    <h3>약수와 배수의 관계</h3>
+    <p class="story">12 = 3 × 4 일 때<br>
+      • 3과 4는 12의 <b>약수</b>예요. (12를 나누어떨어지게 하니까)<br>
+      • 12는 3의 <b>배수</b>이기도 하고, 4의 <b>배수</b>이기도 해요.</p>
+
+    <h3>배수인지 빨리 알아보는 방법</h3>
+    <table class="tbl">
+      <tr><th>배수</th><th>알아보는 방법</th><th>예</th></tr>
+      <tr><td>2의 배수</td><td>일의 자리가 0, 2, 4, 6, 8 (짝수)</td><td>38, 150</td></tr>
+      <tr><td>5의 배수</td><td>일의 자리가 0 또는 5</td><td>45, 70</td></tr>
+      <tr><td>10의 배수</td><td>일의 자리가 0</td><td>90, 230</td></tr>
+      <tr><td>3의 배수</td><td>각 자리 숫자의 합이 3의 배수</td><td>51 → 5+1=6</td></tr>
+      <tr><td>9의 배수</td><td>각 자리 숫자의 합이 9의 배수</td><td>81 → 8+1=9</td></tr>
+    </table>
+  </section>
+
+  <!-- 공약수, 최대공약수 -->
+  <section id="gcd">
+    <h2>🤝 공약수와 최대공약수</h2>
+    <p>두 수의 약수를 적어 보고, <b>두 수에 모두 들어 있는 약수</b>를 찾아요.</p>
+    <div class="listrow"><span class="name">12의 약수</span><span id="g12"></span></div>
+    <div class="listrow"><span class="name">18의 약수</span><span id="g18"></span></div>
+    <div class="rule">📌 <b>공약수</b>: 두 수의 <b>공통인 약수</b> → 1, 2, 3, 6<br>
+      📌 <b>최대공약수</b>: 공약수 중에서 <b>가장 큰 수</b> → <b>6</b></div>
+    <div class="tip">💡 <b>비밀:</b> 공약수는 모두 <b>최대공약수의 약수</b>예요.<br>
+      최대공약수 6의 약수 = 1, 2, 3, 6 = 12와 18의 공약수! 그래서 최대공약수만 구하면 공약수도 쉽게 구할 수 있어요.</div>
+
+    <h3>어디에 쓸까요?</h3>
+    <p class="story">🍬 사탕 12개와 🍫 초콜릿 18개를 <b>최대한 많은 친구</b>에게 남김없이 똑같이 나누어 주려고 해요. 몇 명에게 줄 수 있을까요?<br>
+      → 사람 수는 12와 18을 모두 나누어떨어지게 해야 하니까 <b>공약수</b>, 그중 가장 많이 → <b>최대공약수 6명</b><br>
+      → 한 명이 받는 양: 사탕 12 ÷ 6 = 2개, 초콜릿 18 ÷ 6 = 3개</p>
+    <p class="story">✂️ <b>약분</b>할 때도 써요! {12/18} 을 최대공약수 6으로 한 번에 나누면 → 기약분수 {2/3}</p>
+  </section>
+
+  <!-- 공배수, 최소공배수 -->
+  <section id="lcm">
+    <h2>🔗 공배수와 최소공배수</h2>
+    <p>두 수의 배수를 적어 보고, <b>두 수에 모두 들어 있는 배수</b>를 찾아요.</p>
+    <div class="listrow"><span class="name">4의 배수</span><span id="l4"></span> …</div>
+    <div class="listrow"><span class="name">6의 배수</span><span id="l6"></span> …</div>
+    <div class="rule">📌 <b>공배수</b>: 두 수의 <b>공통인 배수</b> → 12, 24, 36, … (끝없이 많아요)<br>
+      📌 <b>최소공배수</b>: 공배수 중에서 <b>가장 작은 수</b> → <b>12</b></div>
+    <div class="tip">💡 <b>비밀:</b> 공배수는 모두 <b>최소공배수의 배수</b>예요.<br>
+      최소공배수 12의 배수 = 12, 24, 36, … = 4와 6의 공배수!</div>
+    <div class="tip">💡 <b>빨리 찾는 요령:</b> 큰 수(6)의 배수를 차례로 쓰면서 작은 수(4)로 나누어떨어지는지 확인해요.<br>
+      6 (×), 12 (⭕ 4로 나누어떨어짐!) → 최소공배수 12</div>
+
+    <h3>어디에 쓸까요?</h3>
+    <p class="story">🚌 A 버스는 <b>4분마다</b>, B 버스는 <b>6분마다</b> 출발해요. 오전 9시에 두 버스가 함께 출발했다면, 다음에 함께 출발하는 시각은?<br>
+      → A: 4, 8, <b>12</b>, 16 … 분 후 / B: 6, <b>12</b>, 18 … 분 후 → 처음 같아지는 때는 <b>최소공배수 12분 후</b><br>
+      → <b>오전 9시 12분</b></p>
+    <p class="story">🍕 <b>통분</b>할 때도 써요! {1/4} 과 {1/6} 의 분모 4, 6의 최소공배수 12를 공통분모로 → {3/12}, {2/12}</p>
+  </section>
+
+  <!-- 사다리 -->
+  <section id="ladder">
+    <h2>🪜 나눗셈 사다리로 한 번에 구하기</h2>
+    <p>수가 크면 약수나 배수를 다 적기 힘들어요. 이럴 때는 <b>두 수를 공약수로 계속 나누는</b> 방법을 써요.</p>
+    <ol>
+      <li>두 수를 나란히 쓰고, 둘 다 나눌 수 있는 수(2, 3, 5 …)로 나눠요. 나눈 수는 <b style="color:#e3342f">왼쪽</b>에 써요.</li>
+      <li>몫을 아래에 쓰고, 다시 둘 다 나눌 수 있는 수가 있으면 계속 나눠요.</li>
+      <li>1 말고는 더 나눌 수 없으면 멈춰요.</li>
+    </ol>
+    <h3>예: 12와 18</h3>
+    <div id="lad1218"></div>
+    <div class="tip">💡 <b>외우는 법:</b> 최대공약수는 <b>왼쪽 세로줄(ㅣ)</b>만 곱하고, 최소공배수는 <b>왼쪽과 아래(ㄴ자 모양)</b>를 모두 곱해요!</div>
+    <h3>예: 4와 6</h3>
+    <div id="lad46"></div>
+  </section>
+
+  <!-- 직접 해 보기 -->
+  <section id="try">
+    <h2>🔍 직접 해 보기</h2>
+    <p>두 수(2 ~ 100)를 넣어 보세요. 약수, 배수, 공약수, 공배수를 한눈에 보여줘요.</p>
+    <div class="demo">
+      <input id="ta" type="number" min="2" max="100" value="18" aria-label="첫째 수">
+      <input id="tb" type="number" min="2" max="100" value="24" aria-label="둘째 수">
+      <button id="tgo">보여 줘!</button>
+      <div id="tout"></div>
+    </div>
+  </section>
+
+  <p style="text-align:center"><a href="divisor-practice.html" style="font-size:20px; font-weight:bold; color:#6741d9">🧩 이제 약수·배수 문제 풀러 가기 →</a></p>
+</div>
+
+<script src="frac.js"></script>
+<script src="divmul.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+$('div12').innerHTML = chips(divisors(12));
+$('mul4').innerHTML = chips(multiples(4, 6));
+$('g12').innerHTML = chips(divisors(12), [1, 2, 3, 6]);
+$('g18').innerHTML = chips(divisors(18), [1, 2, 3, 6]);
+$('l4').innerHTML = chips(multiples(4, 9), [12, 24, 36]);
+$('l6').innerHTML = chips(multiples(6, 6), [12, 24, 36]);
+$('lad1218').innerHTML = ladderHTML(12, 18);
+$('lad46').innerHTML = ladderHTML(4, 6);
+
+// 12개 구슬 직사각형
+$('dots12').innerHTML = factorPairs(12).map(([r, c]) =>
+  `<figure><div class="dot-grid" style="grid-template-columns:repeat(${c},14px)">${'<span></span>'.repeat(r * c)}</div>${r} × ${c}</figure>`).join('');
+
+// 본문 분수 표시
+document.querySelectorAll('section').forEach(sec => {
+  sec.innerHTML = sec.innerHTML.replace(/\{(\d+)\/(\d+)\}/g, (_, n, d) => F(n, d));
+});
+
+// 직접 해 보기
+function explore() {
+  const a = Number($('ta').value), b = Number($('tb').value);
+  if (!Number.isInteger(a) || !Number.isInteger(b) || a < 2 || b < 2 || a > 100 || b > 100) {
+    $('tout').innerHTML = '<p class="msg">2부터 100까지의 자연수를 넣어 주세요.</p>'; return;
+  }
+  const g = gcd(a, b), l = lcm(a, b);
+  const common = divisors(g);
+  const ma = multiples(a, Math.min(Math.floor(l * 2 / a), 40) || 1), mb = multiples(b, Math.min(Math.floor(l * 2 / b), 40) || 1);
+  const commonM = [l, 2 * l];
+  $('tout').innerHTML = `
+    <h3>약수</h3>
+    <div class="listrow"><span class="name">${a}의 약수</span>${chips(divisors(a), common)}</div>
+    <div class="listrow"><span class="name">${b}의 약수</span>${chips(divisors(b), common)}</div>
+    <p>공약수: <b>${common.join(', ')}</b> → 최대공약수 <span class="ok">${g}</span></p>
+    <h3>배수</h3>
+    <div class="listrow"><span class="name">${a}의 배수</span>${chips(ma, commonM)} …</div>
+    <div class="listrow"><span class="name">${b}의 배수</span>${chips(mb, commonM)} …</div>
+    <p>공배수: <b>${l}, ${2 * l}, ${3 * l}, …</b> → 최소공배수 <span class="ok">${l}</span></p>
+    <h3>나눗셈 사다리</h3>
+    ${ladderHTML(a, b)}`;
+}
+$('tgo').onclick = explore;
+['ta', 'tb'].forEach(id => $(id).addEventListener('keydown', e => { if (e.key === 'Enter') explore(); }));
+explore();
+</script>
+</body>
+</html>
